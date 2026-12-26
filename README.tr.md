@@ -2,7 +2,11 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-**Windows için ücretsiz indirme yöneticisi** · Windows 10 / 11 x64
+**Windows 10 ve 11 (64 bit) için ücretsiz indirme yöneticisi ve medya dönüştürücü**
+
+İndirme ilerlemesini ve dönüştürme durumunu gerçek zamanlı izleyebilirsin. NovaDM, indirme tamamlandığında medya dosyasını seçtiğin biçime otomatik olarak dönüştürebilir. FFmpeg ile bilgisayarındaki dosyaları da dönüştürebilir veya videodan ses çıkarabilirsin.
+
+**7 dil desteği** · Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Rusça.
 
 [Yayımlanan sürümleri kontrol et](https://github.com/AdrenalineTR/NovaDM/releases)
 
