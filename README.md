@@ -2,15 +2,17 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64-bit · 0.4.4
+## Windows 10 / 11 · 64-bit · 0.4.5
 
-**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)** · 10.1 MB
+**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)** · 10.1 MB
 
-**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.4-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
+**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.5-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
 
 Choose one download. The ZIP contains the same EXE. The installer is unsigned. [SHA-256 checksums](windows/SHA256SUMS.txt)
 
-Closing the window with **X** pauses active jobs and exits NovaDM. The browser extensions are unchanged from the 0.4.3 package. Keep your existing extension if it works.
+**Upgrading from 0.4.4?** Exit NovaDM using the power button or the tray menu and run the installer. Both previous test patches are included. Keep your browser extension. To replace an older FFmpeg build, select **Modules → FFmpeg & FFprobe → Install / update** once.
+
+**What's new in 0.4.5** · Closing with **X** keeps transfers running when the Windows tray icon is available. Right-click the icon and choose **Exit** to stop. Conversions show progress when duration is known. The app keeps partial downloads on HTTP 429, reduces parallel connections, fixes odd video heights and updates changed rows in place. Session tokens no longer appear in the URL.
 
 ## NovaDM Mobile · Android 0.2.1 preview
 
@@ -35,7 +37,7 @@ Track download progress and conversion status in real time. NovaDM can automatic
 
 **Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
 
-## Illustrated setup guide · 0.4.4
+## Illustrated setup guide · 0.4.5
 
 The first launch requires internet access. Python is included.
 
@@ -44,7 +46,7 @@ The app follows Windows, and the extension follows your browser language. Menu l
 
 ### 1. Run setup
 
-**[NovaDM-Setup-0.4.4-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)**
+**[NovaDM-Setup-0.4.5-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)**
 
 Quit NovaDM using its power button. Extract the ZIP and run the EXE. You can remove the USB drive after setup.
 
@@ -76,11 +78,6 @@ Connect from the NovaDM icon in Chrome. If prompted, copy the pairing code from 
 
 ![Extensions](docs/en/pair.svg)
 
-### 5. Modules · NovaDM
+### 5. Updating NovaDM
 
-**Check → Install**
-
-When an update is ready, pause downloads and confirm installation. Reload the extension in Chrome if it changed.
-
-![Modules · NovaDM](docs/en/update.svg)
-
+Download the latest installer from the top of this page. In-app installation is disabled until a trusted publisher certificate is configured. FFmpeg and FFprobe use the pinned 8.1.1 build.
