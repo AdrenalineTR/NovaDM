@@ -12,15 +12,22 @@
 | <img src="docs/kurulum/kurulum.svg" width="320" alt="NovaDM x64 kurulum dosyasını aç"> | **1. Bilgisayara kur**<br>USB bellekteki `NovaDM-Setup-0.3.4-x64.exe` dosyasını aç. Önceki sürüm açıksa sol alttaki güç düğmesiyle kapat. Kurulum tamamlanınca USB’yi çıkarabilirsin. |
 | <img src="docs/kurulum/moduller.svg" width="320" alt="Modüllerde medya araçlarını kontrol et"> | **2. İlk açılışı tamamla**<br>Masaüstünden NovaDM’yi aç. **Modüller** bölümünde eksik araçlar indirilirken bekle. Bir araç eksik kalırsa **Kur / yenile** seçeneğini kullan. |
 
-### Tarayıcı uzantısı
+### Chrome uzantısını ekleme
 
-**3.** Başlat menüsünden **NovaDM → Tarayıcı uzantıları** klasörünü aç. Kısayol görünmüyorsa **Win + R** ile `%LOCALAPPDATA%\Programs\NovaDM\Uzantilar` yolunu aç. Yalnızca kullandığın tarayıcının satırını izle. Uzantısız kullanım için bağlantıyı NovaDM’de **Video ve ses** alanına yapıştırabilirsin.
+**3.** NovaDM’yi kurduktan sonra Chrome’da aşağıdaki adımları izle. Böylece USB belleği çıkardığında uzantı çalışmaya devam eder.
 
-| Tarayıcı | Kurulum |
-| --- | --- |
-| <img src="docs/kurulum/chromium.svg" width="320" alt="Chrome ve Opera için chromium klasörü"> | **Chrome** · `chrome://extensions` sayfasında **Geliştirici modu → Paketlenmemiş öğe yükle** seçeneğiyle `chromium` klasörünü seç.<br><br>**Opera** · `opera://extensions` sayfasında geliştirici modunu aç. **Load unpacked** ile aynı `chromium` klasörünü seç. |
-| <img src="docs/kurulum/firefox.svg" width="320" alt="Firefox geçici eklenti dosyası"> | **Firefox** · `about:debugging#/runtime/this-firefox` sayfasında **Geçici eklenti yükle** ile `firefox\manifest.json` dosyasını seç. [Geçici eklenti](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) tarayıcı yeniden başlatılınca kaldırılır. Kalıcı kurulum için Mozilla imzası gerekir. |
-| <img src="docs/kurulum/yandex.svg" width="320" alt="Yandex CRX dosyası"> | **Yandex Browser** · `browser://tune` sayfasına `NovaDM-yandex.crx` dosyasını sürükle. [Yandex güvenlik ilkeleri](https://www.yandex.com/support/browser/tr/personalization/extension) mağaza dışı paketi engelleyebilir. Engellenirse bağlantıyı doğrudan NovaDM’ye yapıştır. |
+![Chrome uzantılarında geliştirici modunu açıp paketlenmemiş öğe yükleme düğmesiyle chromium klasörünü seçme](docs/kurulum/chrome.svg)
+
+1. Chrome adres çubuğuna `chrome://extensions/` yazıp **Enter** tuşuna bas.
+2. Sağ üstten **Geliştirici modu** anahtarını aç.
+3. **Paketlenmemiş öğe yükle** düğmesine tıkla.
+4. Klasör penceresinin adres çubuğuna aşağıdaki yolu yapıştırıp **Enter** tuşuna bas. **chromium** klasörünü seç.
+
+   ```text
+   %LOCALAPPDATA%\Programs\NovaDM\Uzantilar
+   ```
+
+5. **Klasör Seç** düğmesine bas. Uzantılar listesinde NovaDM'nin etkin olduğunu kontrol et ve açık medya sayfalarını yenile.
 
 ### Bağlantı ve güncellemeler
 
