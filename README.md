@@ -2,7 +2,11 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-**Free download manager for Windows** · Windows 10 / 11 x64
+**Free download manager and media converter for Windows 10 and 11 (64-bit)**
+
+Track download progress and conversion status in real time. NovaDM can automatically convert media after a download finishes. You can also use FFmpeg to convert files on your computer or extract audio from a video.
+
+**Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
 
 [Check for published releases](https://github.com/AdrenalineTR/NovaDM/releases)
 
