@@ -2,15 +2,20 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Android · 0.2.0 preview
+## NovaDM Mobile · Android 0.2.1 preview
 
-**[Download the ad-free APK](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.0.apk)** · Android 10 or later · ARM64 phones · [SHA-256](android/NovaDM-Android-0.2.0.apk.sha256)
+**[Download the ad-free APK](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.1.apk)** · **[Illustrated installation and user guide](docs/android/en/README.md)** · [SHA-256](android/NovaDM-Android-0.2.1.apk.sha256)
 
-1. Open the APK on your phone. If prompted, allow installation for the app that opened the APK. You can revoke that permission after installation.
-2. Share a supported link to NovaDM or paste it. Choose **Download direct file** for a file URL. For media you have permission to download, choose a format and **Download media from link**. Use **Convert a local file** for files on your device.
-3. The first media job downloads about 193 MB of verified components from Maven Central and GitHub. Wi-Fi is recommended. Keep NovaDM open. Files appear under **Download / NovaDM**.
+For ARM64 phones running Android 10 or later. A new signing certificate means this installs alongside 0.2.0. The first media job downloads about 193 MB of tools.
 
-The interface follows your phone's language. Resolution choices up to 2160p are upper limits. Availability depends on the source. This preview has not been verified on a physical phone or live streaming sites. The media queue is session-only. The optional update check opens GitHub for manual installation. No Google Play account is needed.
+Choose **File download**, **Video & audio** or **Media converter**. Choose a destination after converting a local file. Link downloads go to Download / NovaDM.
+
+<details>
+<summary>Show the media converter</summary>
+
+![Media converter tab](docs/android/en/convert.svg)
+
+</details>
 
 ## Windows
 

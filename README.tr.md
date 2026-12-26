@@ -2,15 +2,20 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Android · 0.2.0 ön sürüm
+## NovaDM Mobile · Android 0.2.1 ön sürüm
 
-**[Reklamsız APK’yı indir](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.0.apk)** · Android 10 ve üzeri · ARM64 telefonlar · [SHA-256](android/NovaDM-Android-0.2.0.apk.sha256)
+**[Reklamsız APK’yı indir](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.1.apk)** · **[Resimli kurulum ve kullanım rehberi](docs/android/tr/README.md)** · [SHA-256](android/NovaDM-Android-0.2.1.apk.sha256)
 
-1. APK’yı telefonda aç. İstenirse dosyayı açan uygulama için yükleme izni ver. Kurulumdan sonra bu izni geri alabilirsin.
-2. Desteklenen bağlantıyı **Paylaş → NovaDM** ile gönder veya yapıştır. Dosya adresleri için **Doğrudan dosya indir** düğmesini kullan. İndirme iznin olan medya için biçimi seçip **Bağlantıdan medya indir** düğmesine bas. Dönüşüm için **Telefondan dosya seç** seçeneğini kullan.
-3. İlk medya işleminde Maven Central ve GitHub’dan yaklaşık 193 MB bileşen indirilir ve doğrulanır. Wi-Fi önerilir. İşlem sırasında NovaDM açık kalsın. Dosyalar **Download / NovaDM** klasörüne kaydedilir.
+Android 10 ve üzeri ARM64 telefonlar için. Yeni imza nedeniyle 0.2.0’ın yanına ayrı kurulur. İlk medya işleminde yaklaşık 193 MB araç indirilir.
 
-Arayüz telefonun dilini izler. 2160p’ye kadar çözünürlük seçenekleri üst sınırdır. Kalite kaynağa bağlıdır. Bu ön sürüm fiziksel telefonda veya canlı medya sitelerinde doğrulanmadı. Medya kuyruğu yalnızca mevcut oturumda saklanır. İsteğe bağlı güncelleme kontrolü yeni sürümü bildirir. Kurulum GitHub üzerinden elle yapılır. Google Play hesabı gerekmez.
+**Dosya indir**, **Video ve ses indir** ve **Medya dönüştürücü** sekmelerinden birini seç. Telefonda dönüştürdüğün dosyanın kayıt yerini işlem bitince belirle. Bağlantıdan indirmeler Download / NovaDM klasörüne gider.
+
+<details>
+<summary>Medya dönüştürücüyü göster</summary>
+
+![Medya dönüştürücü sekmesi](docs/android/tr/convert.svg)
+
+</details>
 
 ## Windows
 
