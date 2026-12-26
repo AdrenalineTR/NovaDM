@@ -2,13 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64-bit · 0.4.2
+## Windows 10 / 11 · 64-bit · 0.4.4
 
-**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)** · 10.1 MB
+**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)** · 10.1 MB
 
-**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.2-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
+**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.4-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
 
 Choose one download. The ZIP contains the same EXE. The installer is unsigned. [SHA-256 checksums](windows/SHA256SUMS.txt)
+
+Closing the window with **X** pauses active jobs and exits NovaDM. The browser extensions are unchanged from the 0.4.3 package. Keep your existing extension if it works.
 
 ## NovaDM Mobile · Android 0.2.1 preview
 
@@ -33,7 +35,7 @@ Track download progress and conversion status in real time. NovaDM can automatic
 
 **Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
 
-## Illustrated setup guide · 0.4.2
+## Illustrated setup guide · 0.4.4
 
 The first launch requires internet access. Python is included.
 
@@ -42,7 +44,7 @@ The app follows Windows, and the extension follows your browser language. Menu l
 
 ### 1. Run setup
 
-**[NovaDM-Setup-0.4.2-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)**
+**[NovaDM-Setup-0.4.4-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)**
 
 Quit NovaDM using its power button. Extract the ZIP and run the EXE. You can remove the USB drive after setup.
 

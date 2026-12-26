@@ -2,13 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64 bit · 0.4.2
+## Windows 10 / 11 · 64 bit · 0.4.4
 
-**[Windows kurulumunu indir (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)** · 10,1 MB
+**[Windows kurulumunu indir (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)** · 10,1 MB
 
-**[Windows tam paketini indir (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.2-Windows-x64.zip)** · 10,5 MB · Kurulum, dört tarayıcı uzantısı ve yedi dilde resimli rehber
+**[Windows tam paketini indir (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.4-Windows-x64.zip)** · 10,5 MB · Kurulum, dört tarayıcı uzantısı ve yedi dilde resimli rehber
 
 Tek bir dosya indirmen yeterli. ZIP aynı EXE’yi içerir. Kurulum dosyası dijital olarak imzalanmamıştır. [SHA-256 değerleri](windows/SHA256SUMS.txt)
+
+Pencereyi **X** ile kapattığında NovaDM etkin işleri duraklatır ve tamamen kapanır. Tarayıcı uzantıları 0.4.3 paketindekilerle aynıdır. Çalışan uzantını yeniden kurmana gerek yok.
 
 ## NovaDM Mobile · Android 0.2.1 ön sürüm
 
@@ -33,7 +35,7 @@ Android 10 ve üzeri ARM64 telefonlar için. Yeni imza nedeniyle 0.2.0’ın yan
 
 **7 dil desteği** · Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Rusça.
 
-## Resimli kurulum · 0.4.2
+## Resimli kurulum · 0.4.4
 
 İlk açılışta internet gerekir. Python pakete dahildir.
 
@@ -42,7 +44,7 @@ Uygulama Windows dilini, uzantı tarayıcı dilini kullanır. Menü adları sür
 
 ### 1. Kurulumu başlat
 
-**[NovaDM-Setup-0.4.2-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)**
+**[NovaDM-Setup-0.4.4-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.4-x64.exe)**
 
 Açık NovaDM’yi güç düğmesiyle kapat. ZIP indirdiysen önce arşivi çıkar. Ardından EXE’yi çalıştır. Kurulumdan sonra USB’yi çıkarabilirsin.
 
