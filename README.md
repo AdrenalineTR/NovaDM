@@ -2,6 +2,14 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+## Windows 10 / 11 · 64-bit · 0.4.2
+
+**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)** · 10.1 MB
+
+**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.2-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
+
+Choose one download. The ZIP contains the same EXE. The installer is unsigned. [SHA-256 checksums](windows/SHA256SUMS.txt)
+
 ## NovaDM Mobile · Android 0.2.1 preview
 
 **[Download the ad-free APK](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.1.apk)** · **[Illustrated installation and user guide](docs/android/en/README.md)** · [SHA-256](android/NovaDM-Android-0.2.1.apk.sha256)
@@ -17,7 +25,7 @@ Choose **File download**, **Video & audio** or **Media converter**. Choose a des
 
 </details>
 
-## Windows
+## Windows features
 
 **Free download manager and media converter for Windows 10 and 11 (64-bit)**
 
@@ -25,9 +33,7 @@ Track download progress and conversion status in real time. NovaDM can automatic
 
 **Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
 
-[Check for published releases](https://github.com/AdrenalineTR/NovaDM/releases)
-
-## Illustrated setup guide · 0.4.0
+## Illustrated setup guide · 0.4.2
 
 The first launch requires internet access. Python is included.
 
@@ -36,7 +42,7 @@ The app follows Windows, and the extension follows your browser language. Menu l
 
 ### 1. Run setup
 
-**NovaDM-Setup-0.4.0-x64.exe**
+**[NovaDM-Setup-0.4.2-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.2-x64.exe)**
 
 Quit NovaDM using its power button. Extract the ZIP and run the EXE. You can remove the USB drive after setup.
 
