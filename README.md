@@ -2,6 +2,18 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+## Android · 0.2.0 preview
+
+**[Download the ad-free APK](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.0.apk)** · Android 10 or later · ARM64 phones · [SHA-256](android/NovaDM-Android-0.2.0.apk.sha256)
+
+1. Open the APK on your phone. If prompted, allow installation for the app that opened the APK. You can revoke that permission after installation.
+2. Share a supported link to NovaDM or paste it. Choose **Download direct file** for a file URL. For media you have permission to download, choose a format and **Download media from link**. Use **Convert a local file** for files on your device.
+3. The first media job downloads about 193 MB of verified components from Maven Central and GitHub. Wi-Fi is recommended. Keep NovaDM open. Files appear under **Download / NovaDM**.
+
+The interface follows your phone's language. Resolution choices up to 2160p are upper limits. Availability depends on the source. This preview has not been verified on a physical phone or live streaming sites. The media queue is session-only. The optional update check opens GitHub for manual installation. No Google Play account is needed.
+
+## Windows
+
 **Free download manager and media converter for Windows 10 and 11 (64-bit)**
 
 Track download progress and conversion status in real time. NovaDM can automatically convert media after a download finishes. You can also use FFmpeg to convert files on your computer or extract audio from a video.

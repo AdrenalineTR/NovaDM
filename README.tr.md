@@ -2,6 +2,18 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+## Android · 0.2.0 ön sürüm
+
+**[Reklamsız APK’yı indir](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/android/NovaDM-Android-0.2.0.apk)** · Android 10 ve üzeri · ARM64 telefonlar · [SHA-256](android/NovaDM-Android-0.2.0.apk.sha256)
+
+1. APK’yı telefonda aç. İstenirse dosyayı açan uygulama için yükleme izni ver. Kurulumdan sonra bu izni geri alabilirsin.
+2. Desteklenen bağlantıyı **Paylaş → NovaDM** ile gönder veya yapıştır. Dosya adresleri için **Doğrudan dosya indir** düğmesini kullan. İndirme iznin olan medya için biçimi seçip **Bağlantıdan medya indir** düğmesine bas. Dönüşüm için **Telefondan dosya seç** seçeneğini kullan.
+3. İlk medya işleminde Maven Central ve GitHub’dan yaklaşık 193 MB bileşen indirilir ve doğrulanır. Wi-Fi önerilir. İşlem sırasında NovaDM açık kalsın. Dosyalar **Download / NovaDM** klasörüne kaydedilir.
+
+Arayüz telefonun dilini izler. 2160p’ye kadar çözünürlük seçenekleri üst sınırdır. Kalite kaynağa bağlıdır. Bu ön sürüm fiziksel telefonda veya canlı medya sitelerinde doğrulanmadı. Medya kuyruğu yalnızca mevcut oturumda saklanır. İsteğe bağlı güncelleme kontrolü yeni sürümü bildirir. Kurulum GitHub üzerinden elle yapılır. Google Play hesabı gerekmez.
+
+## Windows
+
 **Windows 10 ve 11 (64 bit) için ücretsiz indirme yöneticisi ve medya dönüştürücü**
 
 İndirme ilerlemesini ve dönüştürme durumunu gerçek zamanlı izleyebilirsin. NovaDM, indirme tamamlandığında medya dosyasını seçtiğin biçime otomatik olarak dönüştürebilir. FFmpeg ile bilgisayarındaki dosyaları da dönüştürebilir veya videodan ses çıkarabilirsin.
