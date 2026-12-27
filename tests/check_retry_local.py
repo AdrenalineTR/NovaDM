@@ -43,6 +43,9 @@ def run():
             if expected==3:assert delta[0]>=2 and delta[1]>=5
             if plan in ([200,503],[503,502]):
                 assert job['status']=='Tamamlandı' and Path(job['output']).is_file()
-            else:assert job['status']=='Hata' and len(srv.codes)==len(plan)
+            else:
+                assert job['status']=='Hata' and len(srv.codes)==len(plan)
+                assert job['message'].startswith('ERROR:')
+                assert 'NDM_PROGRESS' not in job['message']
         srv.shutdown()
 if __name__=='__main__':run()

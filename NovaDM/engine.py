@@ -1,5 +1,6 @@
 """NovaDM local download and conversion engine (Python standard library)."""
 import concurrent.futures as cf
+from collections import deque
 import hashlib
 import http.client
 from email.utils import parsedate_to_datetime
@@ -25,6 +26,8 @@ VERSION = "0.4.14"
 REPO = "AdrenalineTR/NovaDM"
 UA = "NovaDM/" + VERSION
 CHUNK = 128 * 1024
+ERROR_LIMIT = 1200
+PROGRESS_MARKER = "NDM_PROGRESS"
 ACTIVE = {"İndiriliyor", "Dönüştürülüyor"}
 TERMINAL = {"Tamamlandı", "Hata", "İptal"}
 WINDOWS = os.name == "nt"
@@ -457,7 +460,7 @@ class Manager:
             self.update(j,status="Duraklatıldı",speed=0,message="İşlem duraklatıldı.")
         except Exception as ex:
             if stop.is_set(): self.update(j,status="Duraklatıldı",speed=0,message="İşlem duraklatıldı.")
-            else: self.update(j,status="Hata",speed=0,message=str(ex)[-1200:])
+            else: self.update(j,status="Hata",speed=0,message=str(ex)[-ERROR_LIMIT:])
         finally:
             with self.lock:
                 self.running.pop(j["id"],None); self.checkpoint()
@@ -681,14 +684,21 @@ class Manager:
     def process(self,cmd,stop,callback):
         proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding="utf-8",errors="replace",bufsize=1,
            start_new_session=not WINDOWS, creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
-        lines=[]
+        tail=deque(maxlen=5)
+        error_lines=[]
         def read():
             for line in proc.stdout:
                 line=line.strip()
-                if line:
-                    lines.append(line)
-                    if len(lines)>30: lines.pop(0)
-                    callback(line)
+                if not line: continue
+                callback(line)
+                if line.startswith(PROGRESS_MARKER): continue
+                # Keep the latest error and its continuation, even after a noisy exit.
+                if line.startswith("ERROR:"):
+                    error_lines[:] = [line[:ERROR_LIMIT]]
+                elif error_lines:
+                    if len(error_lines)<5: error_lines.append(line[:ERROR_LIMIT])
+                else:
+                    tail.append(line[-ERROR_LIMIT:])
         th=threading.Thread(target=read,daemon=True); th.start()
         while proc.poll() is None:
             if stop.wait(.15):
@@ -697,7 +707,9 @@ class Manager:
                 if not th.is_alive(): proc.stdout.close()
                 raise Paused()
         th.join(2); proc.stdout.close()
-        if proc.returncode: raise RuntimeError("\n".join(lines[-5:]) or "Araç hata verdi.")
+        if proc.returncode:
+            message = "\n".join(error_lines)[:ERROR_LIMIT] if error_lines else "\n".join(tail)[-ERROR_LIMIT:]
+            raise RuntimeError(message or "Araç hata verdi.")
     def probe_media(self,path,*,duration=False):
         probe=self.tool("ffprobe")
         if not probe: raise RuntimeError("FFprobe bulunamadı. FFmpeg modülünü yenile.")
@@ -809,7 +821,7 @@ class Manager:
             template=str(media_dir/"%(title).160B [%(id)s].%(ext)s")
         else:
             template=str(media_dir/"%(extractor_key)s"/"%(id)s"/"%(title).160B.%(ext)s")
-        cmd=[y,"--ignore-config","--newline","--progress","--progress-delta","0.5","--progress-template","download:NDM_PROGRESS %(progress)j","--continue","--no-overwrites","--windows-filenames","--ffmpeg-location",str(Path(ff).parent),
+        cmd=[y,"--ignore-config","--newline","--progress","--progress-delta","0.5","--progress-template",f"download:{PROGRESS_MARKER} %(progress)j","--continue","--no-overwrites","--windows-filenames","--ffmpeg-location",str(Path(ff).parent),
           "--yes-playlist" if j["playlist"] else "--no-playlist","--download-archive",str(media_dir/"archive.txt"),"-o",template,*opts]
         if mode=="video":
             # Keep one retry budget across extraction, transfers and fragments.
@@ -819,16 +831,16 @@ class Manager:
         deno=self.tool("deno")
         if deno: cmd+=["--js-runtimes","deno:"+deno]
         def line(s):
-            if s.startswith("NDM_PROGRESS "):
+            if s.startswith(PROGRESS_MARKER):
                 try:
-                    v=json.loads(s[len("NDM_PROGRESS "):])
+                    v=json.loads(s[len(PROGRESS_MARKER):])
                     n=int(v.get("downloaded_bytes") or 0)
                     total=int(v.get("total_bytes") or v.get("total_bytes_estimate") or 0)
                     speed=float(v.get("speed") or 0)
                     pct=min(99.9,100*n/total) if total>0 else j.get("progress",0)
                     self.update(j,done=n,size=total,progress=pct,speed=speed,indeterminate=False)
                     return
-                except (ValueError,TypeError,AttributeError): pass
+                except (ValueError,TypeError,AttributeError): return
             m=re.search(r"\[download\]\s+([\d.]+)%",s)
             if m: self.update(j,progress=min(99.9,float(m.group(1))))
             if s.startswith(("[ExtractAudio]","[Merger]","[VideoRemuxer]","[Fixup")):
