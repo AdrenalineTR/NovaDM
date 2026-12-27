@@ -36,7 +36,7 @@ class Test(unittest.TestCase):
  def test_wrong_source(self):
     self.asset['browser_download_url']='https://example.org';self.check();self.assertIsNone(self.c.ready)
  def test_current(self):
-    self.check('v0.4.14');self.assertIn('güncel',self.c.status)
+    self.check('v0.4.15');self.assertIn('güncel',self.c.status)
  def test_empty(self):
     with patch.object(updater,'request',side_effect=urllib.error.HTTPError('url',404,'',None,None)):
         self.c.lock.acquire();self.c.check();self.assertIn('bulunamadı',self.c.status)

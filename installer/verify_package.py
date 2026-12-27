@@ -1,5 +1,5 @@
 import pathlib,zlib,lzma,hashlib,zipfile,sys
-p=pathlib.Path(sys.argv[1])/'NovaDM-Setup-0.4.14-x64.exe'
+p=pathlib.Path(sys.argv[1])/'NovaDM-Setup-0.4.15-x64.exe'
 runtime=pathlib.Path(sys.argv[2])
 b=p.read_bytes()
 assert zlib.crc32(b[512:-4])==int.from_bytes(b[-4:],'little')
@@ -8,7 +8,7 @@ a=lzma.LZMADecompressor(format=lzma.FORMAT_RAW,filters=[dict(id=lzma.FILTER_LZMA
 for i in ('NovaDM.exe','NovaDMBridge.exe','NovaDMPicker.exe','engine.py','main.py','native_bridge.py','python314.dll','python314.zip','python314._pth','index.html','app.js','style.css','lang.js','updater.py'):
  assert (runtime/i).read_bytes() in a,i
 assert b'coffeeProfile="adrenalinetr"' in a
-out=p.parent/'NovaDM-0.4.14-Windows-x64.zip'
+out=p.parent/'NovaDM-0.4.15-Windows-x64.zip'
 from pathlib import Path
 with zipfile.ZipFile(out,'w') as z:
  z.write(p,p.name)
@@ -19,10 +19,10 @@ with zipfile.ZipFile(out,'w') as z:
  for f in Path('manuals').glob('*/*'):
   if f.suffix in ('.html','.svg'):z.write(f,'Guides/'+f.parent.name+'/'+f.name)
  z.write('manuals/tr/chrome.svg','Chrome-Kurulum.svg')
- z.writestr('OKU.txt',('''NovaDM 0.4.14 • Windows 10/11 x64
+ z.writestr('OKU.txt',('''NovaDM 0.4.15 • Windows 10/11 x64
 Guides / tr, en, de, fr, es, it, ru / index.html
 ZIP dosyasını çıkarın. NovaDM açıksa sol alttaki güç simgesiyle kapatın.
-NovaDM-Setup-0.4.14-x64.exe dosyasını çalıştırın.
+NovaDM-Setup-0.4.15-x64.exe dosyasını çalıştırın.
 İlk açılışta internet gerekir. Python ayrıca kurulmaz.
 Tarayıcı uzantısı 0.4.9 olarak kaldı. 0.4.9 uzantısı zaten yüklüyse güncelleme gerekmez.
 Eski FFmpeg kuruluysa Modüller → FFmpeg & FFprobe → Kur / yenile ile 8.1.1 sürümüne geçin.

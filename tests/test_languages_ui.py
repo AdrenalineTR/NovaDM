@@ -15,7 +15,7 @@ def run():
    p=ctx.new_page();errors=[]
    p.set_default_timeout(3500)
    p.on('pageerror',lambda err:errors.append(str(err)))
-   state=dict(jobs=[],settings=dict(folder='D:/Files',parallel=3,queue=2,speed=0,language='auto'),version='0.4.14',tools={'yt-dlp':True,'ffmpeg':True,'deno':True,'status':'Medya araçları hazır.'},core=dict(status='NovaDM güncel.',ready=False),systemLanguage=code)
+   state=dict(jobs=[],settings=dict(folder='D:/Files',parallel=3,queue=2,speed=0,language='auto'),version='0.4.15',tools={'yt-dlp':True,'ffmpeg':True,'deno':True,'status':'Medya araçları hazır.'},core=dict(status='NovaDM güncel.',ready=False),systemLanguage=code)
    def intercept(r):
     f=r.request.url.split('/')[-1]
     if f in ('index.html','app.js','lang.js','style.css','logo.png'):return r.fulfill(path='NovaDM/'+f)
@@ -24,7 +24,7 @@ def run():
     r.fulfill(json={'ok':True,'code':'test'})
    p.route('https://nova.test/**',intercept)
    p.goto('https://nova.test/index.html')
-   p.wait_for_function('document.getElementById("version").textContent.includes("0.4.14")')
+   p.wait_for_function('document.getElementById("version").textContent.includes("0.4.15")')
    assert p.locator('#heading').inner_text()==T['Tüm indirmeler'],code
    for dlg in ['tools','browser','media','convert','file','settings']:
     p.locator('[data-dialog='+dlg+']').first.click()
@@ -59,7 +59,7 @@ def run():
     else:p.click('#close')
    assert not errors,errors
    p.reload()
-   p.wait_for_function('document.documentElement.lang==='+json.dumps(state['settings']['language'])+' && document.getElementById("version").textContent.includes("0.4.14")')
+   p.wait_for_function('document.documentElement.lang==='+json.dumps(state['settings']['language'])+' && document.getElementById("version").textContent.includes("0.4.15")')
    p.add_init_script("window.chrome=window.chrome||{};window.chrome.tabs={query:(q,cb)=>cb([])};window.chrome.runtime={sendMessage:(q,cb)=>cb({ok:false})}")
    p.goto(Path('extensions/chromium/popup.html').resolve().as_uri())
    assert p.locator('#auto-connect').text_content()==T['Uygulamayı aç ve bağlan'],code
@@ -74,7 +74,7 @@ def run():
     assert not overflow
     for label in {'tools':['Modüller','Medya araçları hazır.'],'pair':['Uygulamayı aç ve bağlan','Kodla bağlan'],'update':['Kontrol et','Kur']}.get(k,[]):assert T[label] in svg,(code,k,label)
     if k=='chrome':assert r'%LOCALAPPDATA%\Programs\NovaDM\Uzantilar' in svg
-    if k=='setup':assert 'NovaDM-Setup-0.4.14-x64.exe' in svg
+    if k=='setup':assert 'NovaDM-Setup-0.4.15-x64.exe' in svg
     im=Image.open(BytesIO(p.locator('img').nth(j).screenshot()))
     im.thumbnail((240,150));sheet.paste(im,([0,210,420,670,900][j],i*166))
    ctx.close();print(code,'passed',flush=True)
