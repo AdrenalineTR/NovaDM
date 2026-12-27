@@ -8,7 +8,23 @@
 
 **[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-0.4.14-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
 
-**Unsigned installer.** [SHA-256 checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt) · To update, right-click the NovaDM tray icon, select **Exit** and run the installer. Keep extension 0.4.9 if already installed.
+**[Pre-release](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.14) · Unsigned installer.** Windows may display an “Unknown publisher” warning. Automatic app updates are disabled. To update manually, right-click the NovaDM tray icon, select **Exit** and run the new installer. Keep extension 0.4.9 if already installed.
+
+[Watch the 24-second demo](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Matching source code](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.14) · [Report bugs or suggest improvements](https://github.com/AdrenalineTR/NovaDM/issues)
+
+<details>
+<summary>Verify the installer’s SHA-256 checksum</summary>
+
+Open PowerShell in the folder containing the downloaded installer and run
+
+```powershell
+Get-FileHash .\NovaDM-Setup-0.4.14-x64.exe -Algorithm SHA256
+```
+
+Expected value `c7b15ac9761ffaf78e4d0a5c3ba09814e5b787c7134d62632af80683311adb79`. If the values differ, do not run the installer. The checksum checks file integrity. It does not verify publisher identity.
+
+[EXE and ZIP checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt)
+</details>
 
 Video downloads retry up to twice after recognized temporary network or server errors. NovaDM waits 2 seconds before the first retry and 5 before the second, keeping the selected quality limit. Permanent or unrecognized errors stop the download immediately.
 
@@ -34,6 +50,14 @@ Choose **File download**, **Video & audio** or **Media converter**. Choose a des
 Track download progress and conversion status in real time. NovaDM can automatically convert media after a download finishes. You can also use FFmpeg to convert files on your computer or extract audio from a video.
 
 **Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
+
+## NovaDM screenshots
+
+Download tracking and local file conversion in the 0.4.14 interface with sample data.
+
+![Download speed, transfer progress and pause controls](docs/preview/en-home.png)
+
+![Converting a local WebM file to MP4 with a resolution limit](docs/preview/en-convert.png)
 
 ## Illustrated setup guide · 0.4.14
 

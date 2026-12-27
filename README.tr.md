@@ -8,7 +8,23 @@
 
 **[Windows tam paketini indir (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-0.4.14-Windows-x64.zip)** · Kurulum, tarayıcı uzantıları ve yedi dilde resimli rehber
 
-**Dijital imza yok.** [SHA-256 değerleri](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt) · Güncellemek için sistem tepsisindeki NovaDM simgesine sağ tıkla, **Çıkış**’ı seç ve kurulumu çalıştır. 0.4.9 uzantısını kullanmaya devam edebilirsin.
+**[Deneme sürümü](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.14) · Kurulum dosyası dijital olarak imzalanmadı.** Windows “Bilinmeyen yayımcı” uyarısı gösterebilir. Otomatik uygulama güncellemeleri kapalıdır. Güncellemek için sistem tepsisindeki NovaDM simgesine sağ tıkla, **Çıkış**’ı seç ve yeni kurulumu elle çalıştır. 0.4.9 uzantısını kullanmaya devam edebilirsin.
+
+[24 saniyelik tanıtımı izle](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Sürümün kaynak kodu](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.14) · [Hata veya öneri bildir](https://github.com/AdrenalineTR/NovaDM/issues)
+
+<details>
+<summary>Kurulumun SHA-256 değerini doğrula</summary>
+
+Dosyayı kaydettiğin klasörde PowerShell aç ve çalıştır.
+
+```powershell
+Get-FileHash .\NovaDM-Setup-0.4.14-x64.exe -Algorithm SHA256
+```
+
+Beklenen değer `c7b15ac9761ffaf78e4d0a5c3ba09814e5b787c7134d62632af80683311adb79`. Değerler eşleşmezse kurulumu çalıştırma. Özet dosya bütünlüğünü kontrol eder. Yayımcının kimliğini doğrulamaz.
+
+[EXE ve ZIP özetleri](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt)
+</details>
 
 Video indirmelerinde geçici ağ veya sunucu hataları algılandığında NovaDM önce 2, ardından 5 saniye bekleyerek en fazla iki kez yeniden dener. Seçtiğin kalite sınırı korunur. Kalıcı veya tanınmayan hatalarda işlem durur.
 
@@ -34,6 +50,14 @@ Android 10 ve üzeri ARM64 telefonlar için. Yeni imza nedeniyle 0.2.0’ın yan
 İndirme ilerlemesini ve dönüştürme durumunu gerçek zamanlı izleyebilirsin. NovaDM, indirme tamamlandığında medya dosyasını seçtiğin biçime otomatik olarak dönüştürebilir. FFmpeg ile bilgisayarındaki dosyaları da dönüştürebilir veya videodan ses çıkarabilirsin.
 
 **7 dil desteği** · Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Rusça.
+
+## NovaDM ekran görüntüleri
+
+0.4.14 arayüzünde örnek verilerle indirme takibi ve yerel dosyaların dönüştürülmesi.
+
+![İndirme hızı, ilerleme ve duraklatma düğmeleri](docs/preview/tr-home.png)
+
+![Yerel WebM dosyasını MP4’e dönüştürme ve çözünürlük seçimi](docs/preview/tr-convert.png)
 
 ## Resimli kurulum · 0.4.14
 
