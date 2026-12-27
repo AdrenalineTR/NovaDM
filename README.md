@@ -2,31 +2,36 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64-bit · 0.4.14
+## Windows 10 / 11 · 64-bit · 0.4.15
 
-**[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
+**[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**
 
-**[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-0.4.14-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
+**[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-0.4.15-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
 
-**[Pre-release](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.14) · Unsigned installer.** Windows may display an “Unknown publisher” warning. Automatic app updates are disabled. To update manually, right-click the NovaDM tray icon, select **Exit** and run the new installer. Keep extension 0.4.9 if already installed.
+**[Pre-release](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.15) · Unsigned installer.** Windows may display an “Unknown publisher” warning. Automatic app updates are disabled. To update manually, right-click the NovaDM tray icon, select **Exit** and run the new installer. Keep extension 0.4.9 if already installed.
 
-[Watch the 24-second demo](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Matching source code](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.14) · [Report bugs or suggest improvements](https://github.com/AdrenalineTR/NovaDM/issues)
+[Watch the 24-second demo](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Matching source code](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.15) · [Report bugs or suggest improvements](https://github.com/AdrenalineTR/NovaDM/issues)
 
 <details>
-<summary>Verify the installer’s SHA-256 checksum</summary>
+<summary>Verify the EXE or ZIP checksum</summary>
 
-Open PowerShell in the folder containing the downloaded installer and run
+Open PowerShell in your download folder. Run the command for the file you downloaded.
 
 ```powershell
-Get-FileHash .\NovaDM-Setup-0.4.14-x64.exe -Algorithm SHA256
+Get-FileHash .\NovaDM-Setup-0.4.15-x64.exe -Algorithm SHA256
+Get-FileHash .\NovaDM-0.4.15-Windows-x64.zip -Algorithm SHA256
 ```
 
-Expected value `c7b15ac9761ffaf78e4d0a5c3ba09814e5b787c7134d62632af80683311adb79`. If the values differ, do not run the installer. The checksum checks file integrity. It does not verify publisher identity.
+Expected **EXE** checksum `3a533982ca4f365dbb79a1fa853c9f798b4c06252fd1cb9bd1cd30cd79567e4e`
 
-[EXE and ZIP checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt)
+Expected **ZIP** checksum `e960d406b16c8ce6dd108693022aedde4d353e79316cddec180e40c205257cb3`
+
+If the values differ, do not run the installer. The checksum checks file integrity. It does not verify publisher identity.
+
+[EXE and ZIP checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/SHA256SUMS.txt)
 </details>
 
-Video downloads retry up to twice after recognized temporary network or server errors. NovaDM waits 2 seconds before the first retry and 5 before the second, keeping the selected quality limit. Permanent or unrecognized errors stop the download immediately.
+**Fixed in 0.4.15** · Download errors now show the last `ERROR:` line first. `NDM_PROGRESS` lines update the progress bar without appearing in error messages. [Previous release 0.4.14](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.14)
 
 ## NovaDM Mobile · Android 0.2.1 preview
 
@@ -59,7 +64,7 @@ Download tracking and local file conversion in the 0.4.14 interface with sample 
 
 ![Converting a local WebM file to MP4 with a resolution limit](docs/preview/en-convert.png)
 
-## Illustrated setup guide · 0.4.14
+## Illustrated setup guide · 0.4.15
 
 The first launch requires internet access. Python is included.
 
@@ -68,7 +73,7 @@ The app starts in the language selected during installation, and the extension f
 
 ### 1. Run setup
 
-**[NovaDM-Setup-0.4.14-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
+**[NovaDM-Setup-0.4.15-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**
 
 Exit NovaDM from the system tray. If you downloaded the ZIP, extract it first. Run the EXE. You can remove the USB drive after setup.
 
