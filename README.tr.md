@@ -81,3 +81,9 @@ Chrome’daki NovaDM simgesinden bağlan. Gerekirse uygulamadan kodu kopyala ve 
 ### 5. NovaDM’yi güncelleme
 
 Bu sayfanın üstündeki son kurulum dosyasını indir. Güvenilen yayıncı sertifikası tanımlanana kadar uygulama içinden yeni sürüm kurulumu kapalıdır. FFmpeg ve FFprobe için 8.1.1 sürümü kullanılır.
+
+## Windows kaynak kodu ve belgeler
+
+[Kaynak kodu](NovaDM/) · [Derleme ve test](BUILD.md) · [Gizlilik](PRIVACY.md) · [Kod imzalama politikası](SIGNING.md)
+
+0.4.7 geliştirme sürümünün kaynak kodu bu depoda yer alır. Yukarıdaki indirme bağlantıları yayımlanmış sürüme aittir. Otomatik derlenen deneme paketleri imzasızdır.
