@@ -81,3 +81,9 @@ Connect from the NovaDM icon in Chrome. If prompted, copy the pairing code from 
 ### 5. Updating NovaDM
 
 Download the latest installer from the top of this page. In-app installation is disabled until a trusted publisher certificate is configured. FFmpeg and FFprobe use the pinned 8.1.1 build.
+
+## Windows source and policies
+
+[Source](NovaDM/) · [Build and test instructions](BUILD.md) · [Privacy notice](PRIVACY.md) · [Code signing policy](SIGNING.md)
+
+The source branch includes development work for 0.4.7. The download links above remain on the published version. CI builds are unsigned test artifacts.

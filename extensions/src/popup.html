@@ -1,0 +1,12 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NovaDM</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><img class="mark" width="40" height="40" src="icon128.png" alt=""><div><h1>Nova<span>DM</span></h1><small>Tarayıcı entegrasyonu</small></div><div id="conn" class="pill">Bağlı değil</div></header>
+<section id="pair-panel"><h2>NovaDM'ye bağlan</h2><p>Uygulamada <strong>Tarayıcı uzantıları</strong> bölümünü aç ve eşleştirme kodunu kopyala.</p><label for="pair">Eşleştirme kodu</label><input id="pair" type="password" placeholder="NDM1:…" autocomplete="off"><button class="primary wide" id="auto-connect">Uygulamayı aç ve bağlan</button><button class="secondary wide" id="connect">Kodla bağlan</button><a class="secondary open-link" href="novadm://open">NovaDM uygulamasını aç</a></section>
+<section id="download-panel" hidden>
+<div class="page"><small>Geçerli sekme</small><div id="page-title"></div><div id="page-host"></div></div>
+<label for="mode">İndirme türü</label><select id="mode"><option value="video">Video (MP4)</option><option value="audio">Yalnızca ses</option></select>
+<div id="format-block" hidden><label for="format">Ses biçimi</label><select id="format"></select></div><div id="quality-block"><label for="quality">Kalite</label><select id="quality"></select></div><p id="quality-info"></p>
+<button class="primary wide" id="download">↓ NovaDM ile indir</button><div id="progress-panel" class="page" hidden><div id="job-name" dir="auto"></div><div class="progress-line"><strong id="job-state"></strong><span id="job-percent"></span></div><div class="progress-meter"><div id="job-bar"></div></div><small id="job-speed"></small><div class="job-controls" hidden></div><button class="secondary" id="repeat" hidden>Tekrar indir</button></div><p id="tool-hint" class="hint" hidden>NovaDM Modüller bölümünden yt-dlp ve FFmpeg kur.</p>
+</section>
+<div id="feedback" role="status"></div>
+<section class="prefs" id="prefs" hidden><h2>Görünüm</h2><label class="toggle"><input id="overlay" type="checkbox"> Sitelerde indirme düğmesi</label><label class="toggle" id="site-toggle"><input id="site-block" type="checkbox"> Bu sitede düğmeyi gizle</label><button id="disconnect" class="secondary">Bağlantıyı kaldır</button></section>
+<footer>NovaDM 0.4.7 · Yerel bağlantı</footer><script src="lang.js"></script><script src="common.js"></script><script src="popup.js"></script></body></html>
