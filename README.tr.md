@@ -2,17 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64 bit · 0.4.5
+## Windows 10 / 11 · 64 bit · 0.4.14
 
-**[Windows kurulumunu indir (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)** · 10,1 MB
+**[Windows kurulumunu indir (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
 
-**[Windows tam paketini indir (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.5-Windows-x64.zip)** · 10,5 MB · Kurulum, dört tarayıcı uzantısı ve yedi dilde resimli rehber
+**[Windows tam paketini indir (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-0.4.14-Windows-x64.zip)** · Kurulum, tarayıcı uzantıları ve yedi dilde resimli rehber
 
-Tek bir dosya indirmen yeterli. ZIP aynı EXE’yi içerir. Kurulum dosyası dijital olarak imzalanmamıştır. [SHA-256 değerleri](windows/SHA256SUMS.txt)
+**Dijital imza yok.** [SHA-256 değerleri](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt) · Güncellemek için sistem tepsisindeki NovaDM simgesine sağ tıkla, **Çıkış**’ı seç ve kurulumu çalıştır. 0.4.9 uzantısını kullanmaya devam edebilirsin.
 
-**0.4.4’ten geçiyorsan** güç düğmesinden veya sistem tepsisinden NovaDM’yi kapat ve kurulum dosyasını çalıştır. İki test yaması da dahildir. Tarayıcı uzantını yeniden kurmana gerek yok. Eski FFmpeg sürümünü değiştirmek için bir kez **Modüller → FFmpeg & FFprobe → Kur / yenile** seçeneğini kullan.
-
-**0.4.5’teki yenilikler** · Sistem tepsisi simgesi etkinse **X** ile pencereyi kapattığında indirmeler sürer. Tamamen kapatmak için simgeye sağ tıklayıp **Çıkış**’ı seç. Süresi bilinen dönüşümlerde ilerleme yüzdesi gösterilir. HTTP 429 yanıtında indirilen parçalar korunur ve bağlantı sayısı azaltılır. Tek sayılı video yükseklikleri düzeltildi. Listede değişen satırlar güncellenir. Oturum anahtarı artık URL’de görünmez.
+Video indirmelerinde geçici ağ veya sunucu hataları algılandığında NovaDM önce 2, ardından 5 saniye bekleyerek en fazla iki kez yeniden dener. Seçtiğin kalite sınırı korunur. Kalıcı veya tanınmayan hatalarda işlem durur.
 
 ## NovaDM Mobile · Android 0.2.1 ön sürüm
 
@@ -37,16 +35,16 @@ Android 10 ve üzeri ARM64 telefonlar için. Yeni imza nedeniyle 0.2.0’ın yan
 
 **7 dil desteği** · Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Rusça.
 
-## Resimli kurulum · 0.4.5
+## Resimli kurulum · 0.4.14
 
 İlk açılışta internet gerekir. Python pakete dahildir.
 
 **Ayarlar → Dil → Kaydet**  
-Uygulama Windows dilini, uzantı tarayıcı dilini kullanır. Menü adları sürüme göre değişebilir.
+Uygulama ilk açılışta kurulumda seçilen dili, uzantı tarayıcı dilini kullanır. Menü adları sürüme göre değişebilir.
 
 ### 1. Kurulumu başlat
 
-**[NovaDM-Setup-0.4.5-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)**
+**[NovaDM-Setup-0.4.14-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
 
 Açık NovaDM’yi güç düğmesiyle kapat. ZIP indirdiysen önce arşivi çıkar. Ardından EXE’yi çalıştır. Kurulumdan sonra USB’yi çıkarabilirsin.
 
@@ -85,5 +83,3 @@ Bu sayfanın üstündeki son kurulum dosyasını indir. Güvenilen yayıncı ser
 ## Windows kaynak kodu ve belgeler
 
 [Kaynak kodu](NovaDM/) · [Derleme ve test](BUILD.md) · [Gizlilik](PRIVACY.md) · [Kod imzalama politikası](SIGNING.md)
-
-0.4.7 geliştirme sürümünün kaynak kodu bu depoda yer alır. Yukarıdaki indirme bağlantıları yayımlanmış sürüme aittir. Otomatik derlenen deneme paketleri imzasızdır.

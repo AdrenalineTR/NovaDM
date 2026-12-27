@@ -2,17 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-## Windows 10 / 11 · 64-bit · 0.4.5
+## Windows 10 / 11 · 64-bit · 0.4.14
 
-**[Download Windows installer (.exe)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)** · 10.1 MB
+**[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
 
-**[Download full Windows package (.zip)](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-0.4.5-Windows-x64.zip)** · 10.5 MB · Installer, four browser extensions and illustrated guides in seven languages
+**[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-0.4.14-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
 
-Choose one download. The ZIP contains the same EXE. The installer is unsigned. [SHA-256 checksums](windows/SHA256SUMS.txt)
+**Unsigned installer.** [SHA-256 checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/SHA256SUMS.txt) · To update, right-click the NovaDM tray icon, select **Exit** and run the installer. Keep extension 0.4.9 if already installed.
 
-**Upgrading from 0.4.4?** Exit NovaDM using the power button or the tray menu and run the installer. Both previous test patches are included. Keep your browser extension. To replace an older FFmpeg build, select **Modules → FFmpeg & FFprobe → Install / update** once.
-
-**What's new in 0.4.5** · Closing with **X** keeps transfers running when the Windows tray icon is available. Right-click the icon and choose **Exit** to stop. Conversions show progress when duration is known. The app keeps partial downloads on HTTP 429, reduces parallel connections, fixes odd video heights and updates changed rows in place. Session tokens no longer appear in the URL.
+Video downloads retry up to twice after recognized temporary network or server errors. NovaDM waits 2 seconds before the first retry and 5 before the second, keeping the selected quality limit. Permanent or unrecognized errors stop the download immediately.
 
 ## NovaDM Mobile · Android 0.2.1 preview
 
@@ -37,18 +35,18 @@ Track download progress and conversion status in real time. NovaDM can automatic
 
 **Available in 7 languages** · English, German, French, Spanish, Italian, Russian and Turkish.
 
-## Illustrated setup guide · 0.4.5
+## Illustrated setup guide · 0.4.14
 
 The first launch requires internet access. Python is included.
 
 **Settings → Language → Save**  
-The app follows Windows, and the extension follows your browser language. Menu labels may vary by version.
+The app starts in the language selected during installation, and the extension follows your browser language. Menu labels may vary by version.
 
 ### 1. Run setup
 
-**[NovaDM-Setup-0.4.5-x64.exe](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/windows/NovaDM-Setup-0.4.5-x64.exe)**
+**[NovaDM-Setup-0.4.14-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.14/NovaDM-Setup-0.4.14-x64.exe)**
 
-Quit NovaDM using its power button. Extract the ZIP and run the EXE. You can remove the USB drive after setup.
+Exit NovaDM from the system tray. If you downloaded the ZIP, extract it first. Run the EXE. You can remove the USB drive after setup.
 
 ![Run setup](docs/en/setup.svg)
 
@@ -85,5 +83,3 @@ Download the latest installer from the top of this page. In-app installation is 
 ## Windows source and policies
 
 [Source](NovaDM/) · [Build and test instructions](BUILD.md) · [Privacy notice](PRIVACY.md) · [Code signing policy](SIGNING.md)
-
-The source branch includes development work for 0.4.7. The download links above remain on the published version. CI builds are unsigned test artifacts.
