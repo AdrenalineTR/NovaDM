@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/logo.png" type="image/png"><title>NovaDM · 0.4.7</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="shell">
+<aside><div class="brand"><img class="logo" alt="" src="/logo.png"><div>Nova<span>DM</span><small>İndirme yöneticisi</small></div></div>
+<div class="nav-label">YÖNETİM</div>
+<nav><button class="nav active" data-filter="all"><span>▤</span>Tüm indirmeler <b id="count-all">0</b></button><button class="nav" data-filter="active"><span>↓</span>Devam eden <b id="count-active">0</b></button><button class="nav" data-filter="queued"><span>◷</span>Kuyruk <b id="count-queued">0</b></button><button class="nav" data-filter="done"><span>✓</span>Tamamlanan <b id="count-done">0</b></button></nav>
+<div class="nav-label">ARAÇLAR</div>
+<nav><button class="nav" data-dialog="media"><span>▷</span>Video ve ses</button><button class="nav" data-dialog="convert"><span>⇄</span>Dosya dönüştür</button><button class="nav" data-dialog="tools"><span>⊞</span>Modüller</button><button class="nav" data-dialog="browser"><span>↗</span>Tarayıcı uzantıları</button><button class="nav" data-dialog="settings"><span>⚙</span>Ayarlar</button></nav>
+<a id="coffee" class="coffee" hidden target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Gönüllü destek · Tutarı Buy Me a Coffee sayfasında seçebilirsin."><span aria-hidden="true">☕</span> <span>Kahve ısmarla</span> <strong>Öneri 3 €</strong></a>
+<div class="aside-bottom"><div class="dot"></div><div><strong>Yerel ve ücretsiz</strong><small id="version">NovaDM</small></div><button id="quit" title="Uygulamadan çık">⏻</button></div>
+</aside><main>
+<header><div><div class="eyebrow">İNDİRME MERKEZİ</div><h1 id="heading">Tüm indirmeler</h1></div><button class="primary" data-dialog="file">＋ Yeni indirme</button></header>
+<section class="stats"><div class="stat"><small>Anlık indirme hızı</small><div id="speed">0 B/s</div><span class="stat-sub"><i></i> Toplam aktarım</span></div><div class="stat"><small>Etkin işlemler</small><div id="active">0</div><span class="stat-sub">Eş zamanlı indirme</span></div><div class="stat"><small>Tamamlananlar</small><div id="done">0</div><span class="stat-sub">Bu cihazda</span></div></section>
+<div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Dosya veya bağlantı ara"></div><button class="secondary" id="pause-all">Ⅱ Tümünü duraklat</button><button class="secondary" id="resume-all">▷ Devam ettir</button></div>
+<section class="list-panel"><div class="table-head"><span>Dosya / işlem</span><span>Durum</span><span>İlerleme</span><span>Boyut</span><span>İşlemler</span></div><div id="jobs"></div><div class="empty" id="empty"><div class="empty-icon">↓</div><h2>İndirmelerin burada görünecek</h2><p>Bir dosya bağlantısı ekle veya video ve ses aracını kullan.</p><div><button class="primary" data-dialog="file">Bağlantı ekle</button> <button class="secondary" data-dialog="media">Video ve ses</button></div></div></section>
+<footer><span id="folder">Kayıt klasörü</span><span id="setup-status"></span><span>NovaDM · 0.4.7</span></footer>
+</main></div>
+<dialog id="dialog"><form id="form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" id="close" class="close">×</button></div><div id="dialog-content"></div><div id="dialog-error" role="alert"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel">Kapat</button><button type="submit" class="primary" id="submit">Başlat</button></div></form></dialog>
+<div id="toast" role="status"></div><script src="/lang.js"></script><script src="/app.js"></script></body></html>

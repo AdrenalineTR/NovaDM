@@ -1,0 +1,48 @@
+name: NovaDM Windows build
+on:
+  push:
+    branches: [main, novadm/windows-source-ci-047]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CHROME_BIN: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install ziglang==0.14.1 playwright==1.55.0 pillow==11.3.0
+          npm install --ignore-scripts --no-save jsdom@24.1.3
+      - name: Test engine, browser integration and seven languages
+        run: |
+          mkdir -p /tmp/nd
+          python extensions/build_extensions.py
+          python -m unittest discover -s tests -v
+          python tests/test_languages_ui.py
+      - name: Build unsigned Windows x64 installer from source
+        run: bash installer/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaDM-Windows-x64-unsigned
+          path: |
+            dist/NovaDM-Setup-*-x64.exe
+            dist/SHA256SUMS.txt
+            extensions/NovaDM-chromium.zip
+            extensions/NovaDM-firefox.zip
+          if-no-files-found: error
