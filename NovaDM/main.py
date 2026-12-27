@@ -13,6 +13,46 @@ HERE=Path(__file__).resolve().parent
 from native_bridge import data_root, portable_base
 DEFAULT_PORT=17839
 EXTENSION_ORIGIN=re.compile(r"^(?:chrome|moz|opera|browser)-extension://[A-Za-z0-9-]+$")
+DROP_TEXT = {
+    "tr": ("Dosyayı buraya bırakın", "Klasörü buraya bırakın"),
+    "en": ("Drop a file here", "Drop a folder here"),
+    "de": ("Datei hier ablegen", "Ordner hier ablegen"),
+    "fr": ("Déposez un fichier ici", "Déposez un dossier ici"),
+    "es": ("Suelta un archivo aquí", "Suelta una carpeta aquí"),
+    "it": ("Trascina qui un file", "Trascina qui una cartella"),
+    "ru": ("Перетащите файл сюда", "Перетащите папку сюда"),
+}
+
+def initial_folder(value):
+    if not isinstance(value,str) or not value or len(value)>32766 or "\x00" in value:
+        return ""
+    try:
+        path=Path(value.strip().strip('"')).expanduser()
+        if not path.is_absolute() or str(path).startswith(("\\\\.\\","\\\\?\\")):
+            return ""
+        # Missing download directories are not created until a job starts.
+        for parent in (path, *path.parents):
+            if parent.is_dir():
+                return str(parent)
+    except (OSError,RuntimeError,ValueError):
+        pass
+    return ""
+
+def pick_path(target, mode, language="auto", initial=""):
+    if target not in ('source','folder') or mode not in ('browse','drop'):
+        raise ValueError('Geçersiz seçim.')
+    if language == "auto":
+        language = system_language()
+    label = DROP_TEXT.get(language, DROP_TEXT["en"])[target=="folder"]
+    start=initial_folder(initial) if target=="folder" and mode=="browse" else ""
+    proc = subprocess.run([str(HERE/"NovaDMPicker.exe")], shell=False,
+        env={**os.environ, "NOVA_PICK":target, "NOVA_MODE":mode, "NOVA_DROP_LABEL":label,
+             "NOVA_INITIAL_FOLDER":start},
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=300)
+    if proc.returncode:
+        raise ValueError("Dosya seçici açılamadı.")
+    return proc.stdout.decode("utf-16le")
+
 class WindowsTray:
     """Own a hidden top-level window and its tray icon on one Win32 thread."""
     def __init__(self, sessions, url):
@@ -50,7 +90,8 @@ class WindowsTray:
             jobs=[j for j in manager.jobs if j['kind'] in ('file','media')]
             pending=[j for j in jobs if j['status'] not in ('Tamamlandı','Hata')]
             recent=[j for j in jobs if j['status'] in ('Tamamlandı','Hata')][:5]
-            for j in pending+recent:
+            pending.sort(key=lambda j: j['status'] not in ('İndiriliyor','Dönüştürülüyor'))
+            for j in (pending+recent)[:5]:
                 items=[]
                 def option(action,label):
                     i=10+len(commands)
@@ -412,6 +453,7 @@ def make_server(manager, port=0):
             try:
                 data=self.read_json()
                 if path=="/api/add": result=manager.add(data)
+                elif path=="/api/pick": result={"path":pick_path(data.get("target"), data.get("mode"), manager.settings.get("language","auto"), data.get("initial",""))}
                 elif path=="/api/browser-reset": result=rotate(self.server.server_port)
                 elif path=="/api/action": manager.action(data["id"],data["action"]); result={"ok":True}
                 elif path=="/api/settings": manager.settings_update(data); result={"ok":True}

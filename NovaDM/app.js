@@ -72,6 +72,36 @@ if(kind==="tools"&&el("dialog").open){for(let t of ["yt-dlp","ffmpeg","deno"]){l
 function field(label,id,type="text",value="",placeholder=""){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'"></div>'}
 const videoSizes=[["2160","4K (2160p)"],["1440","2K (1440p)"],["1080","1080p Full HD"],["720","720p"],["480","480p"],["360","360p"],["240","240p"],["144","144p"]];
 function choose(label,id,options,selected){return '<div class="field"><label for="'+id+'">'+label+'</label><select id="'+id+'" name="'+id+'">'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(v===selected?"selected":"")+'>'+esc(t)+'</option>').join("")+'</select></div>'}
+function bindPaths(){
+ for(const [id,target] of [['source','source'],['folder-input','folder']]){
+  const input=el(id);if(!input)continue;
+  const row=document.createElement('div');row.className='path-actions';input.after(row);
+  const inline=document.createElement('div');inline.className='path-line';
+  input.before(inline);inline.append(input);
+  async function select(mode){
+    if(row.inert)return;
+    row.inert=true;inline.inert=true;inline.setAttribute('aria-busy','true');
+    try{
+      const initial=target==="folder"&&mode==="browse"?input.value:"";
+      let r=await api("pick",{target,mode,initial});
+      if(input.isConnected&&r.path)input.value=r.path;
+    }catch(e){if(input.isConnected)el("dialog-error").textContent=e.message}
+    finally{row.inert=false;inline.inert=false;inline.removeAttribute('aria-busy')}
+  }
+  for(const [mode,label] of [['browse','Gözat'],['drop','Sürükle ve bırak']]){
+    const b=document.createElement('button');b.type='button';b.className='secondary';
+    if(mode==='browse')b.dataset.pick=target;
+    b.textContent=NovaLang.t(label);b.onclick=()=>select(mode);(mode==='browse'?inline:row).append(b);
+  }
+  input.ondragover=e=>e.preventDefault();
+  input.ondrop=e=>{
+    e.preventDefault();
+    const path=e.dataTransfer.getData('text/plain').trim().replace(/^"|"$/g,'');
+    if(/^[A-Za-z]:[\\/][^\r\n]*$/.test(path)){input.value=path;return}
+    if(e.dataTransfer.files.length)select('drop');
+  };
+ }
+}
 function folder(){return field("Kayıt klasörü","folder-input","text",state.settings.folder||"")}
 function showDialog(type,source=""){kind=type;el("dialog-error").textContent="";el("submit").hidden=type==="tools"||type==="browser";el("submit").textContent=type==="settings"?"Kaydet":"Başlat";let h="",content="";
 if(type==="file"){h="Yeni indirme";content=field("Dosya bağlantısı","url","url","","https://…")+folder()+'<p class="note">Sunucu destekliyorsa dosya otomatik olarak birden fazla parçaya bölünür ve kaldığı yerden devam eder.</p>'}
@@ -80,7 +110,7 @@ if(type==="convert"){h="Dosya dönüştür";content=field("Kaynak dosyanın tam 
 if(type==="settings"){h="Ayarlar";content=choose("Dil","language",[["auto","Otomatik"],...NovaLang.codes.map((v,i)=>[v,NovaLang.labels[i]])],state.settings.language||"auto")+folder()+'<div class="two">'+field("Parça sayısı (1–16)","parallel","number",state.settings.parallel)+field("Eş zamanlı işlem (1–8)","queue","number",state.settings.queue)+'</div>'+field("İşlem başına hız sınırı (KB/s, 0 = sınırsız)","speed-limit","number",state.settings.speed)+'<label class="check"><input id="auto-update" type="checkbox" '+(state.settings.auto_update?'checked':'')+'>yt-dlp güncellemelerini günlük kontrol et</label><label class="check"><input id="auto-core" type="checkbox" '+(state.settings.auto_core?'checked':'')+'>Ana sürüm güncellemelerini günlük kontrol et</label>'+'<p class="note">Güncelleme kaynağı · AdrenalineTR/NovaDM<br>Yeni paket otomatik indirilir. Kurulum için Modüller bölümünden Kur seçeneğini kullan.</p>'}
 if(type==="browser"){h="Tarayıcı uzantıları";content='<p class="note">Chrome, Firefox, Opera ve Yandex için uzantıyı kurduktan sonra bu kodla NovaDM’ye bağlan.</p><div class="field"><label for="pair-code">Eşleştirme kodu</label><input id="pair-code" readonly value="Yükleniyor…"></div><div class="dialog-actions"><button type="button" class="secondary" id="copy-pair">Kodu kopyala</button><button type="button" class="secondary" id="reset-pair">Kodu yenile</button></div><p class="note">Yeni EXE paketiyle tarayıcı bağlantısı otomatik kaydedilir. Tarayıcıdan indir komutu uygulamayı açabilir. Gerekirse kodu uzantıya bir kez gir. Kod yenilenirse önceki eşleştirmeler iptal olur.</p><div class="tool-card"><div><strong>Chrome · Opera · Yandex</strong><small>chromium / NovaDM-yandex.crx</small></div></div><div class="tool-card"><div><strong>Firefox</strong><small>firefox / manifest.json</small></div></div>'}
 if(type==="tools"){h="İsteğe bağlı modüller";content='<div class="tool-card"><div><strong>yt-dlp</strong><small id="tool-yt-dlp"></small></div><button type="button" class="secondary" data-tool="yt-dlp">Kur / yenile</button></div><div class="tool-card"><div><strong>FFmpeg &amp; FFprobe</strong><small id="tool-ffmpeg"></small></div><button type="button" class="secondary" data-tool="ffmpeg">Kur / yenile</button></div><div class="tool-card"><div><strong>Deno</strong><small id="tool-deno"></small></div><button type="button" class="secondary" data-tool="deno">Kur / yenile</button></div><button type="button" class="secondary" data-tool="update">yt-dlp güncelle</button><div class="tool-status" id="tool-status"></div><div class="tool-card"><div><strong>NovaDM</strong><small id="core-status"></small></div><button type="button" class="secondary" id="core-check">Kontrol et</button><button type="button" class="secondary" id="core-install" disabled>Kur</button></div><p class="note">Modüller Windows x64 için resmi dağıtım kanallarından indirilir ve SHA-256 özeti kontrol edilir. FFmpeg dönüşüm ve medya birleştirme için gereklidir.</p>'}
-el("dialog-title").textContent=h;el("dialog-content").innerHTML=content;if(type==="media"){let audioOpts=[["original","Original (yeniden kodlama yok)"],["mp3","MP3"],["aac","AAC"],["m4a","M4A (AAC)"],["opus","Opus"],["wav","WAV (PCM)"],["flac","FLAC"],["alac","ALAC"]];let bitrate=()=>{let fmt=el("audio-format").value;el("bitrate-options").innerHTML=["original","wav","flac","alac"].includes(fmt)?'<p class="note">Kaynak kalite korunur. Kayıplı kaynak, kayıpsız formata çevrilse bile daha kaliteli olmaz.</p>':choose("Ses bit hızı / hedef","quality",[["320","320 kbps"],["256","256 kbps"],["192","192 kbps"],["128","128 kbps"],["96","96 kbps"]],"320")};let draw=()=>{let audio=el("mode").value==="audio";el("media-options").innerHTML=audio?choose("Ses biçimi","audio-format",audioOpts,"original")+'<div id="bitrate-options"></div>':choose("Video çözünürlüğü (en fazla)","quality",videoSizes,"1080");if(audio){el("audio-format").onchange=bitrate;bitrate()}};el("mode").onchange=draw;draw()}
+el("dialog-title").textContent=h;el("dialog-content").innerHTML=content;bindPaths();if(type==="media"){let audioOpts=[["original","Original (yeniden kodlama yok)"],["mp3","MP3"],["aac","AAC"],["m4a","M4A (AAC)"],["opus","Opus"],["wav","WAV (PCM)"],["flac","FLAC"],["alac","ALAC"]];let bitrate=()=>{let fmt=el("audio-format").value;el("bitrate-options").innerHTML=["original","wav","flac","alac"].includes(fmt)?'<p class="note">Kaynak kalite korunur. Kayıplı kaynak, kayıpsız formata çevrilse bile daha kaliteli olmaz.</p>':choose("Ses bit hızı / hedef","quality",[["320","320 kbps"],["256","256 kbps"],["192","192 kbps"],["128","128 kbps"],["96","96 kbps"]],"320")};let draw=()=>{let audio=el("mode").value==="audio";el("media-options").innerHTML=audio?choose("Ses biçimi","audio-format",audioOpts,"original")+'<div id="bitrate-options"></div>':choose("Video çözünürlüğü (en fazla)","quality",videoSizes,"1080");if(audio){el("audio-format").onchange=bitrate;bitrate()}};el("mode").onchange=draw;draw()}
 if(type==="convert"){let draw=()=>{el("convert-options").innerHTML=el("convert-mode").value==="rename"?field("Yeni uzantı","ext","text","","txt"):choose("Hedef biçim","ext",["mp3","wav","flac","aac","m4a","ogg","mp4","mkv","webm","mov","avi","gif","png","jpg","webp"].map(x=>[x,x.toUpperCase()]),"mp3")+'<div id="convert-size"></div>';
  if(el("convert-mode").value==="rename")return;
  el("ext").onchange=()=>{
@@ -91,6 +121,7 @@ if(type==="convert"){let draw=()=>{el("convert-options").innerHTML=el("convert-m
  };
  el("ext").onchange();
 };el("convert-mode").onchange=draw;draw()}
+if(type==="file")el("url").autofocus=true;
 el("dialog").showModal();if(type==="browser"){
     api("browser-pair").then(d=>{if(el("pair-code"))el("pair-code").value=d.code}).catch(e=>{if(el("dialog-error"))el("dialog-error").textContent=e.message});
     el("copy-pair").onclick=async()=>{let input=el("pair-code");input.select();try{await navigator.clipboard.writeText(input.value);toast("Eşleştirme kodu kopyalandı.")}catch(e){try{document.execCommand("copy");toast("Eşleştirme kodu kopyalandı.")}catch(e){toast("Ctrl+C ile kodu kopyala.")}}};

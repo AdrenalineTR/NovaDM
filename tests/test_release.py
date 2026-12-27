@@ -10,9 +10,9 @@ class Test(unittest.TestCase):
     self.m=Manager(d.name,start=False);self.c=self.m.core
     pin=patch.object(updater,"PUBLISHER_SHA256","a"*64);pin.start();self.addCleanup(pin.stop)
     self.data=b'MZtest'
-    name="NovaDM-Setup-0.4.8-x64.exe"
-    self.asset=dict(name=name,browser_download_url=f"https://github.com/{REPO}/releases/download/v0.4.8/{name}",digest="sha256:"+hashlib.sha256(self.data).hexdigest())
- def check(self,tag="v0.4.8"):
+    name="NovaDM-Setup-0.4.15-x64.exe"
+    self.asset=dict(name=name,browser_download_url=f"https://github.com/{REPO}/releases/download/v0.4.15/{name}",digest="sha256:"+hashlib.sha256(self.data).hexdigest())
+ def check(self,tag="v0.4.15"):
     with patch.object(updater,'installed',return_value=True),patch.object(updater,'request',side_effect=[io.BytesIO(json.dumps(dict(tag_name=tag,assets=[self.asset])).encode()),io.BytesIO(self.data)]) as req:
         self.c.lock.acquire();self.c.check()
         self.assertEqual(req.call_args_list[0].args[0],"https://api.github.com/repos/AdrenalineTR/NovaDM/releases/latest")
@@ -25,7 +25,7 @@ class Test(unittest.TestCase):
         with self.assertRaises(RuntimeError):self.c.install()
  def test_wrong_publisher_and_version(self):
     with patch.object(updater,'WINDOWS',True),patch.dict(updater.os.environ,SystemRoot="C:/Windows"),patch.object(updater.subprocess,'run') as run:
-        for code,cert,ver in [(1,'a','0.4.8'),(0,'b','0.4.8'),(0,'a','0.4.1')]:
+        for code,cert,ver in [(1,'a','0.4.15'),(0,'b','0.4.15'),(0,'a','0.4.1')]:
             run.return_value.returncode=code
             run.return_value.stdout=(cert*64+' '+ver).encode()
             self.check()
@@ -36,7 +36,7 @@ class Test(unittest.TestCase):
  def test_wrong_source(self):
     self.asset['browser_download_url']='https://example.org';self.check();self.assertIsNone(self.c.ready)
  def test_current(self):
-    self.check('v0.4.7');self.assertIn('güncel',self.c.status)
+    self.check('v0.4.14');self.assertIn('güncel',self.c.status)
  def test_empty(self):
     with patch.object(updater,'request',side_effect=urllib.error.HTTPError('url',404,'',None,None)):
         self.c.lock.acquire();self.c.check();self.assertIn('bulunamadı',self.c.status)

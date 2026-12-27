@@ -180,3 +180,9 @@ Desteklenmeyen sayfa|Unsupported page|Nicht unterstützte Seite|Page non prise e
 NovaDM'ye ulaşılamadı.|Cannot reach NovaDM.|NovaDM nicht erreichbar.|NovaDM inaccessible.|No se puede acceder a NovaDM.|NovaDM non raggiungibile.|Нет связи с NovaDM.
 NovaDM Tarayıcı uzantıları ekranındaki eşleştirme kodunu gir.|Enter the code from Extensions in NovaDM.|Code aus den NovaDM-Erweiterungen eingeben.|Saisissez le code de la page Extensions de NovaDM.|Introduce el código de Extensiones en NovaDM.|Inserisci il codice da Estensioni in NovaDM.|Введите код из раздела «Расширения» NovaDM.
 Kaynak çözünürlüğünü koru|Keep source resolution|Quellauflösung beibehalten|Conserver la résolution d’origine|Conservar la resolución original|Mantieni risoluzione originale|Сохранить исходное разрешение
+Gözat|Browse|Durchsuchen|Parcourir|Examinar|Sfoglia|Обзор
+Sürükle ve bırak|Drag and drop|Ziehen und ablegen|Glisser-déposer|Arrastrar y soltar|Trascina e rilascia|Перетащить
+Bu indirme için site çerezlerini ve kaynak site adresini kullan|Use site cookies and the referring site for this download|Für diesen Download Cookies und Herkunftsseite verwenden|Utiliser les cookies du site et son origine pour ce téléchargement|Usar cookies y sitio de origen para esta descarga|Usa cookie e sito di origine per questo download|Использовать файлы cookie и адрес сайта для этой загрузки
+Orijinali tarayıcıyla indir (≤256 MB)|Download original in browser (≤256 MB)|Original im Browser laden (≤256 MB)|Télécharger l’original dans le navigateur (≤256 Mo)|Descargar original en el navegador (≤256 MB)|Scarica originale nel browser (≤256 MB)|Скачать оригинал в браузере (≤256 МБ)
+Tarayıcıya gönderildi.|Sent to browser.|An Browser gesendet.|Envoyé au navigateur.|Enviado al navegador.|Inviato al browser.|Передано в браузер.
+Dosya alınamadı.|Could not fetch file.|Datei nicht verfügbar.|Fichier inaccessible.|No se pudo obtener el archivo.|File non disponibile.|Не удалось получить файл.

@@ -4,3 +4,4 @@
 
 .job-controls{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.job-controls[hidden],.job-controls button[hidden]{display:none!important}.job-controls button{flex:1 1 auto;width:auto;min-height:31px;background:#263e44;color:#eafffa;border:1px solid #456369;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;padding:6px}.job-controls button:hover{background:#35555b}.job-controls [data-control=resume]{background:#65e4bc;color:#102723}.job-controls button:disabled{opacity:.6}
 #job-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;margin-bottom:6px}
+#session-name{display:block;overflow-wrap:anywhere;margin:6px 0}#session-box[hidden]{display:none}

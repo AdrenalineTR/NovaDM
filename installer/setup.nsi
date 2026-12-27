@@ -6,15 +6,15 @@ Target amd64-unicode
 !include "WinVer.nsh"
 !include "FileFunc.nsh"
 Name "NovaDM"
-Caption "NovaDM 0.4.7"
-OutFile "/mnt/data/NovaDM-Setup-0.4.7-x64.exe"
+Caption "NovaDM 0.4.14"
+OutFile "/mnt/data/NovaDM-Setup-0.4.14-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\NovaDM"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-VIProductVersion "0.4.7.0"
+VIProductVersion "0.4.14.0"
 VIAddVersionKey "ProductName" "NovaDM"
 VIAddVersionKey "FileDescription" "NovaDM Kurulumu"
-VIAddVersionKey "FileVersion" "0.4.7"
+VIAddVersionKey "FileVersion" "0.4.14"
 VIAddVersionKey "LegalCopyright" "NovaDM • MIT"
 Var SetupMode
 !define MUI_WELCOMEPAGE_TEXT "$SetupMode · Windows 10 / 11 x64$\r$\n$(guideintro)"
@@ -32,10 +32,10 @@ Var SetupMode
 Function .onInit
  !insertmacro MUI_LANGDLL_DISPLAY
  SetRegView 64
- StrCpy $SetupMode "NovaDM 0.4.7"
+ StrCpy $SetupMode "NovaDM 0.4.14"
  IfFileExists "$INSTDIR\NovaDM.exe" 0 fresh
  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NovaDM" "DisplayVersion"
- StrCpy $SetupMode "$(upgradeLabel)  $0 → 0.4.7"
+ StrCpy $SetupMode "$(upgradeLabel)  $0 → 0.4.14"
  fresh:
  ${GetParameters} $0
  ClearErrors
@@ -77,6 +77,12 @@ Section
  MessageBox MB_OK|MB_ICONEXCLAMATION "$(guideclose)"
  Abort
  stopped:
+ IfFileExists "$INSTDIR\NovaDM.exe" skipLanguage
+ IfFileExists "$INSTDIR\setup-language.txt" skipLanguage
+ FileOpen $9 "$INSTDIR\setup-language.txt" w
+ FileWrite $9 "$LANGUAGE"
+ FileClose $9
+ skipLanguage:
  SetOutPath "$INSTDIR"
  File /x python.exe /x pythonw.exe /x python.cat "/tmp/nd/runtime/*"
  SetOutPath "$INSTDIR\Uzantilar"
@@ -98,7 +104,7 @@ Section
  WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
  WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
  WriteRegStr HKCU "${UNKEY}" "DisplayName" "NovaDM"
- WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.7"
+ WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.14"
  WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\NovaDM.exe"
  WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Kaldir.exe"'
  nsExec::ExecToLog '"$INSTDIR\NovaDMBridge.exe" --merge-entries'
@@ -126,6 +132,7 @@ Section "Uninstall"
  RMDir "$SMPROGRAMS\NovaDM"
  !include "/tmp/nd/delete.nsh"
  Delete "$INSTDIR\.maintenance"
+ Delete "$INSTDIR\setup-language.txt"
  Delete "$INSTDIR\Kaldir.exe"
  RMDir "$INSTDIR"
 SectionEnd

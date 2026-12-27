@@ -86,5 +86,43 @@
      box.querySelector('[data-control=resume]').hidden=!["Duraklatıldı","Hata"].includes(j.status);
    };
  }
- globalThis.Nova={busy,watchJob,jobControls,api,call,message,httpURL,hostOf,platform,mediaPage,resolveMedia,VIDEO,AUDIO,BITRATES,sourceFormats,bindQuality};
+ // Use the browser's cookie jar in place. Never read cookies or forward them to NovaDM.
+ function directSource(raw){
+   if(!raw)return "";
+   try{
+     const u=new URL(raw,location.href);
+     if(u.protocol!=="https:"||u.origin!==location.origin||u.username||u.password)return "";
+     if(!/\.(mp4|m4v|mov|webm|mp3|m4a|ogg|opus|wav|flac|aac)$/i.test(u.pathname))return "";
+     u.hash="";return u.href;
+   }catch{return ""}
+ }
+ async function sessionFile(raw,consent){
+   const url=directSource(raw);
+   if(consent!==true||!url)return false;
+   const max=256*1024*1024;
+   try{
+     const r=await fetch(url,{credentials:"same-origin",mode:"same-origin",referrerPolicy:"origin",redirect:"error",cache:"no-store"});
+     const mime=(r.headers.get("content-type")||"").split(";")[0];
+     if(r.status!==200||!r.body||!/^((audio|video)\/|application\/octet-stream$)/i.test(mime)||Number(r.headers.get("content-length"))>max){
+       await r.body?.cancel();return false;
+     }
+     const reader=r.body.getReader(), parts=[];let size=0;
+     for(;;){
+        const {done,value}=await reader.read();if(done)break;
+        size+=value.byteLength;
+        if(size>max){await reader.cancel();return false}
+        parts.push(value);
+     }
+     if(!size)return false;
+     const a=document.createElement("a");
+     const rawName=new URL(url).pathname.split("/").pop();
+     let name;
+     try{name=decodeURIComponent(rawName)}catch{name=rawName}
+     a.download=name.replace(/[<>:"\/\\|?*\x00-\x1f]/g,"_");
+     a.href=URL.createObjectURL(new Blob(parts,{type:"application/octet-stream"}));
+     try{a.click()}finally{setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+     return true;
+   }catch{return false}
+ }
+ globalThis.Nova={sessionFile,directSource,busy,watchJob,jobControls,api,call,message,httpURL,hostOf,platform,mediaPage,resolveMedia,VIDEO,AUDIO,BITRATES,sourceFormats,bindQuality};
 })();

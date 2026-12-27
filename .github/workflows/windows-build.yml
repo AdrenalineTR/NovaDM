@@ -42,7 +42,33 @@ jobs:
           name: NovaDM-Windows-x64-unsigned
           path: |
             dist/NovaDM-Setup-*-x64.exe
+            dist/NovaDM-*-Windows-x64.zip
             dist/SHA256SUMS.txt
             extensions/NovaDM-chromium.zip
             extensions/NovaDM-firefox.zip
           if-no-files-found: error
+
+  release-windows-0414:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish unsigned NovaDM 0.4.14 for Windows x64'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NovaDM-Windows-x64-unsigned
+          path: package
+      - name: Publish verified unsigned Windows 0.4.14 packages
+        working-directory: package/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          gh release create v0.4.14 NovaDM-Setup-0.4.14-x64.exe NovaDM-0.4.14-Windows-x64.zip SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest --title "NovaDM 0.4.14 · Windows x64 (unsigned)" \
+            --notes "Windows 10 / 11 x64. Video downloads retry identified temporary network and server failures up to twice, after 2 and 5 seconds. Permanent errors stop immediately. Install manually. The EXE is unsigned. Keep extension 0.4.9 if installed. Android is unchanged.
+
+          Windows 10 / 11 x64. Geçici ağ ve sunucu hatalarında video indirmeleri 2 ve 5 saniye bekleyerek en fazla iki kez yeniden denenir. Kalıcı hatalarda işlem durur. Kurulum imzasızdır. Elle güncelleyin. 0.4.9 uzantısını kullanmaya devam edebilirsiniz. Android sürümü değişmedi."
+

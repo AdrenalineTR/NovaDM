@@ -21,7 +21,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-VERSION = "0.4.7"
+VERSION = "0.4.14"
 REPO = "AdrenalineTR/NovaDM"
 UA = "NovaDM/" + VERSION
 CHUNK = 128 * 1024
@@ -60,6 +60,36 @@ def media_download_options(mode,quality,audio_format):
     fmt=f"bv*[vcodec^=avc1][height<={q}]+ba[ext=m4a]/b[ext=mp4][height<={q}]/bv*[height<={q}]+ba/b[height<={q}]/bv*+ba/best"
     return ["-f",fmt,"--merge-output-format","mkv"]
 
+
+VIDEO_RETRY_DELAYS = (2, 5)
+TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
+
+def transient_video_error(error):
+    """Only retry recognized transport failures. Ignore stale progress and warnings."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in TRANSIENT_HTTP
+    if isinstance(error, (TimeoutError,ConnectionError,http.client.IncompleteRead)):
+        return True
+    if isinstance(error, socket.gaierror):
+        return error.errno == socket.EAI_AGAIN
+    if isinstance(error, urllib.error.URLError):
+        return transient_video_error(error.reason)
+    lines = str(error).lower().splitlines()
+    # yt-dlp can emit a standalone ERROR: followed by the downloader detail.
+    first = next((i for i in reversed(range(len(lines))) if lines[i].startswith("error:")), -1)
+    text = " ".join(lines[first:])
+    if any(s in text for s in ("postprocessing", "certificate verify failed", "unsupported url",
+              "permission denied", "private video", "login required", "sign in", "no space left",
+              "requested format is not available", "copyright", "invalid url", "drm protected")):
+        return False
+    status = re.search(r"\bhttp(?:/\d(?:\.\d)?| error| status(?: code)?)?[: ]+(\d{3})\b",text)
+    if status:
+        return int(status[1]) in TRANSIENT_HTTP
+    return any(s in text for s in (
+        "timed out", "read timeout", "connect timeout", "connection reset", "connection refused",
+        "connection aborted", "temporary failure in name resolution", "network is unreachable",
+        "remote end closed connection", "incompleteread(", "connection broken",
+        "winerror 10054", "winerror 10060", "winerror 10061", "winerror 10053"))
 
 def request(url, headers=None, timeout=25):
     if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
@@ -106,6 +136,17 @@ def system_language():
         except Exception:pass
     return os.environ.get("LANG","en").split("_")[0]
 
+INSTALL_LANGUAGE = Path(__file__).resolve().with_name("setup-language.txt")
+INSTALL_CODES = {"1055":"tr", "1033":"en", "1031":"de", "1036":"fr",
+                 "1034":"es", "3082":"es", "1040":"it", "1049":"ru"}
+
+def installation_language():
+    try:
+        code = INSTALL_LANGUAGE.read_text(encoding="ascii").strip()
+    except (OSError, UnicodeError):
+        return "auto"
+    return INSTALL_CODES.get(code, "auto")
+
 def defaults():
     return {"language":"auto","folder": str(Path.home()/"Downloads"/"NovaDM"), "parallel": 8, "queue": 3, "speed": 0, "auto_update": True, "release_repo":REPO, "auto_core":True}
 
@@ -146,7 +187,11 @@ class Manager:
         self.recovery_notice = ""
         self._saved_jobs = None
         self.jobs = self.load_jobs()
-        self.settings = {**defaults(), **load_json(self.root/"settings.json", {})}
+        stored = load_json(self.root/"settings.json", {})
+        self.settings = defaults()
+        if not self.portable and "language" not in stored:
+            self.settings["language"] = installation_language()
+        self.settings.update(stored)
         self.settings["release_repo"]=REPO
         if self.portable:
             stored=load_json(self.root/"settings.json", {})
@@ -766,6 +811,10 @@ class Manager:
             template=str(media_dir/"%(extractor_key)s"/"%(id)s"/"%(title).160B.%(ext)s")
         cmd=[y,"--ignore-config","--newline","--progress","--progress-delta","0.5","--progress-template","download:NDM_PROGRESS %(progress)j","--continue","--no-overwrites","--windows-filenames","--ffmpeg-location",str(Path(ff).parent),
           "--yes-playlist" if j["playlist"] else "--no-playlist","--download-archive",str(media_dir/"archive.txt"),"-o",template,*opts]
+        if mode=="video":
+            # Keep one retry budget across extraction, transfers and fragments.
+            cmd+=["--retries","0","--fragment-retries","0","--extractor-retries","0",
+                  "--file-access-retries","0","--abort-on-unavailable-fragments","--abort-on-error"]
         if j["limit"]: cmd+=["--limit-rate",f"{j['limit']}K"]
         deno=self.tool("deno")
         if deno: cmd+=["--js-runtimes","deno:"+deno]
@@ -785,7 +834,22 @@ class Manager:
             if s.startswith(("[ExtractAudio]","[Merger]","[VideoRemuxer]","[Fixup")):
                 self.update(j,status="Dönüştürülüyor",speed=0,indeterminate=True)
             self.update(j,message=s[-500:])
-        self.process(cmd+["--",j["url"]],stop,line)
+        delays=VIDEO_RETRY_DELAYS if mode=="video" else ()
+        for attempt in range(len(delays)+1):
+            if stop.is_set() or self.shutdown.is_set(): raise Paused()
+            if attempt:
+                self.update(j,message="",speed=0,indeterminate=False)
+            try:
+                self.process(cmd+["--",j["url"]],stop,line)
+                break
+            except (RuntimeError, OSError, http.client.IncompleteRead) as error:
+                if stop.is_set() or self.shutdown.is_set(): raise Paused()
+                if attempt>=len(delays) or not transient_video_error(error):
+                    raise
+                delay=delays[attempt]
+                self.update(j,status="İndiriliyor",speed=0,indeterminate=False,
+                            message=f"Yeniden denenecek · {attempt+1}/{len(delays)} · {delay} s")
+                if stop.wait(delay): raise Paused()
         if stop.is_set(): raise Paused()
         outputs=sorted(p for p in media_dir.rglob("*") if p.is_file() and p.suffix.lower() in MEDIA_EXTENSIONS)
         if not outputs: raise RuntimeError("İndirilen medya dosyası bulunamadı.")

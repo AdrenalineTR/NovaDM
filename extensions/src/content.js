@@ -9,7 +9,7 @@
   const visible=list.filter(m=>{const r=m.getBoundingClientRect();return r.width>80&&r.height>40&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth});
   visible.sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return B.width*B.height-A.width*A.height});
   const m=visible[0]||list[0],src=m?.currentSrc||m?.src||m?.querySelector("source")?.src||"";
-  return {found:!!m||mediaPage(location.href),url:resolveMedia(location.href,src),page:location.href,isAudio:m?.tagName==="AUDIO",element:visible[0]||null};
+  return {direct:Nova.directSource(src),found:!!m||mediaPage(location.href),url:resolveMedia(location.href,src),page:location.href,isAudio:m?.tagName==="AUDIO",element:visible[0]||null};
  }
  const pageKey=()=>location.href.split("#")[0];
  const busy=Nova.busy;
@@ -169,6 +169,12 @@
  }
  async function prefs(){try{let s=await message({type:"overlay-settings"});if(s?.ok){enabled=s.overlay;blocked=s.blockedHosts||[]}}catch{}updateVisibility()}
  api.runtime.onMessage.addListener((req,sender,respond)=>{
+  if(req.type==="session-file"){
+    if(sender.url!==api.runtime.getURL("popup.html")||sender.tab||!req.consent||req.url!==pick().direct){
+      respond({ok:false});return false;
+    }
+    Nova.sessionFile(req.url,req.consent).then(ok=>respond({ok}));return true;
+  }
   if(req.type==="media-source"){const {element,...p}=pick();respond({ok:true,...p});return false}
   if(req.type==="job-started"){restoreGeneration++;activeRequest=false;if(!host||!host.isConnected)mount();track(req.job);updateVisibility();return false}
   if(req.type==="notice"){if(!host||!host.isConnected)mount();setOpen(true);flash(req.text,!!req.ok);return false}

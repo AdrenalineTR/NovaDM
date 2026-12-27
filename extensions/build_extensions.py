@@ -3,7 +3,7 @@ import json, shutil, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 SRC=ROOT/"src"
-VERSION="0.4.7"
+VERSION="0.4.9"
 for browser in ("chromium","firefox"):
     dest=ROOT/browser
     dest.mkdir(exist_ok=True)

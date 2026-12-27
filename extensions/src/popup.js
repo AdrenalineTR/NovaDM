@@ -24,7 +24,23 @@ async function start(){
   if(tab){
    mediaURL=httpURL(tab.url);currentHost=hostOf(tab.url);
    el("page-title").textContent=tab.title||"Geçerli sayfa";el("page-host").textContent=currentHost||"Desteklenmeyen sayfa";
-   try{let r=await call(api.tabs.sendMessage,api.tabs,tab.id,{type:"media-source"});if(r?.ok){mediaURL=r.url||mediaURL;if(r.isAudio){el("mode").value="audio";el("mode").dispatchEvent(new Event("change"))}}}catch{}
+   try{let r=await call(api.tabs.sendMessage,api.tabs,tab.id,{type:"media-source"});if(r?.ok){
+     if(r.direct && new URL(r.direct).origin===new URL(tab.url).origin){
+       const allow=el("session-allow"),save=el("session-save");
+       el("session-box").hidden=false;
+       el("session-name").textContent=currentHost+" · "+new URL(r.direct).pathname.split("/").pop();
+       allow.onchange=()=>save.disabled=!allow.checked;
+       save.onclick=async e=>{
+         if(!e.isTrusted||!allow.checked)return;
+         allow.checked=false;save.disabled=true;allow.disabled=true;
+         feedback("…",true);
+         let ok=false;
+         try{ok=(await call(api.tabs.sendMessage,api.tabs,tab.id,{type:"session-file",consent:true,url:r.direct}))?.ok}catch{}
+         allow.disabled=false;
+         feedback(NovaLang.t(ok?"Tarayıcıya gönderildi.":"Dosya alınamadı."),ok);
+       };
+     }
+     mediaURL=r.url||mediaURL;if(r.isAudio){el("mode").value="audio";el("mode").dispatchEvent(new Event("change"))}}}catch{}
   }
   el("site-toggle").hidden=!currentHost;
   await prefStatus();

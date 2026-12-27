@@ -25,9 +25,10 @@ for a in NovaDM NovaDMBridge; do
  if [ "$a" = NovaDMBridge ]; then opt="-DBRIDGE -Wl,--subsystem,console"; fi
  $z cc -target x86_64-windows-gnu -Os -nostdlib -isystem $(dirname "$z")/lib/libc/include/any-windows-any -fno-stack-protector -Wl,--entry,entry $opt installer/start.c $work/icon.res -lkernel32 -luser32 -lshell32 -o $work/runtime/$a.exe
 done
+$z cc -target x86_64-windows-gnu -Os -nostdlib -isystem $(dirname "$z")/lib/libc/include/any-windows-any -fno-stack-protector -Wl,--entry,entry -Wl,--subsystem,windows installer/picker.c $work/icon.res -lkernel32 -luser32 -lshell32 -lole32 -lgdi32 -lcomdlg32 -o $work/runtime/NovaDMPicker.exe
 export NSISDIR=$work/usr/share/nsis
 mkdir -p $work/ext
-cp -r extensions/{chromium,firefox,NovaDM-firefox.zip} $work/ext/
+cp -r extensions/{chromium,firefox,NovaDM-firefox.zip,NovaDM-yandex.crx} $work/ext/
 cp LICENSE $work/runtime/NovaDM-LICENSE.txt
 touch $work/runtime/installed.flag
 cp NovaDM/*.{py,js,css,html} $work/runtime/
@@ -46,4 +47,6 @@ PY
 sed "s,/tmp/nd,$work,g;s,/mnt/data,$PWD/dist,g" installer/setup.nsi > "$work/setup.nsi"
 cp installer/{languages.nsh,NovaDM.ico} "$work/"
 "$work/usr/bin/makensis" -V2 "$work/setup.nsi"
-(cd dist && sha256sum NovaDM-Setup-*-x64.exe > SHA256SUMS.txt)
+python3 installer/verify_package.py dist "$work/runtime"
+(cd dist && sha256sum NovaDM-Setup-0.4.14-x64.exe NovaDM-0.4.14-Windows-x64.zip > SHA256SUMS.txt)
+
