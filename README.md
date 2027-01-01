@@ -2,17 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-**Windows 0.4.17 is in review.** Extension 0.4.12 corrects the YouTube icon placement. [Preview notes](RELEASE-NOTES-0.4.17.md) · The downloads below are for 0.4.16, which has a known icon placement issue.
+## Windows 10 / 11 · 64-bit · 0.4.17
 
-## Windows 10 / 11 · 64-bit · 0.4.16
+**[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.17/NovaDM-Setup-0.4.17-x64.exe)**
 
-**[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**
+**[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.17/NovaDM-0.4.17-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
 
-**[Download full Windows package (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-0.4.16-Windows-x64.zip)** · Installer, browser extensions and illustrated guides in seven languages
+**[Pre-release](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.17) · Unsigned installer.** Windows may display an “Unknown publisher” warning. Automatic app updates are disabled. To update manually, right-click the NovaDM tray icon, select **Exit** and run the new installer. Reload extension **0.4.12** at `chrome://extensions` and refresh YouTube. If you use a custom folder, copy the new `extensions/chromium` files there first.
 
-**[Pre-release](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.16) · Unsigned installer.** Windows may display an “Unknown publisher” warning. Automatic app updates are disabled. To update manually, right-click the NovaDM tray icon, select **Exit** and run the new installer. Reload extension **0.4.10** at `chrome://extensions` and refresh YouTube. If you use a custom folder, copy the new `extensions/chromium` files there first.
-
-[Watch the 24-second demo](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Matching source code](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.16) · [Report bugs or suggest improvements](https://github.com/AdrenalineTR/NovaDM/issues)
+[Watch the 24-second demo](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Matching source code](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.17) · [Report bugs or suggest improvements](https://github.com/AdrenalineTR/NovaDM/issues)
 
 <details>
 <summary>Verify the EXE or ZIP checksum</summary>
@@ -20,20 +18,20 @@
 Open PowerShell in your download folder. Run the command for the file you downloaded.
 
 ```powershell
-Get-FileHash .\NovaDM-Setup-0.4.16-x64.exe -Algorithm SHA256
-Get-FileHash .\NovaDM-0.4.16-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\NovaDM-Setup-0.4.17-x64.exe -Algorithm SHA256
+Get-FileHash .\NovaDM-0.4.17-Windows-x64.zip -Algorithm SHA256
 ```
 
-Expected **EXE** checksum `97ba45595a2aa4a56c529a488a4707045021b60fe947e4d3c553a0a3ef4f2c82`
+Expected **EXE** checksum `31391270de49199ddc35bbfceada31f26d74f2c1cd2b8652d614762c0686541e`
 
-Expected **ZIP** checksum `823f9f7b838103d468ed30494228919d192f09422bd52894dab26ae2521dca9e`
+Expected **ZIP** checksum `bd820310fca919554ade9879dd9e00e8fdc1145482d3cc57811465191b1411b7`
 
 If the values differ, do not run the installer. The checksum checks file integrity. It does not verify publisher identity.
 
-[EXE and ZIP checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/SHA256SUMS.txt)
+[EXE and ZIP checksums](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.17/SHA256SUMS.txt)
 </details>
 
-**New in 0.4.16** · One N icon appears on the YouTube home preview under the pointer. It leaves space for sound and captions, expands to the right on hover and can be dragged temporarily. [Previous release 0.4.15](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.15)
+**New in 0.4.17** · On YouTube previews and the main player, the N icon stays in place while the label expands toward the center of the screen. The button fits the text. In previews it sits below the CC control when detected. Drag the icon to move it until you refresh the page. [Release notes](RELEASE-NOTES-0.4.17.md) · [Previous release 0.4.16](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.16)
 
 ## NovaDM Mobile · Android 0.2.1 preview
 
@@ -66,7 +64,7 @@ Download tracking and local file conversion in the 0.4.14 interface with sample 
 
 ![Converting a local WebM file to MP4 with a resolution limit](docs/preview/en-convert.png)
 
-## Illustrated setup guide · 0.4.16
+## Illustrated setup guide · 0.4.17
 
 The first launch requires internet access. Python is included.
 
@@ -75,7 +73,7 @@ The app starts in the language selected during installation, and the extension f
 
 ### 1. Run setup
 
-**[NovaDM-Setup-0.4.16-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**
+**[NovaDM-Setup-0.4.17-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.17/NovaDM-Setup-0.4.17-x64.exe)**
 
 Exit NovaDM from the system tray. If you downloaded the ZIP, extract it first. Run the EXE. You can remove the USB drive after setup.
 
