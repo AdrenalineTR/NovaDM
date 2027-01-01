@@ -23,3 +23,10 @@ The N icon now works the same way on YouTube home previews and in the video play
 **Unsigned pre-release.** Windows may show an “Unknown publisher” warning. Updates are manual. Exit NovaDM from the system tray and run the installer. If Chrome uses a custom folder, copy the files from `extensions/chromium` in the ZIP there first. Reload NovaDM at `chrome://extensions` and refresh the YouTube tab.
 
 [Hata bildir · Report a bug](https://github.com/AdrenalineTR/NovaDM/issues)
+
+## SHA-256
+
+```text
+31391270de49199ddc35bbfceada31f26d74f2c1cd2b8652d614762c0686541e  NovaDM-Setup-0.4.17-x64.exe
+bd820310fca919554ade9879dd9e00e8fdc1145482d3cc57811465191b1411b7  NovaDM-0.4.17-Windows-x64.zip
+```

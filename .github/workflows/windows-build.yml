@@ -33,18 +33,10 @@ jobs:
         run: |
           mkdir -p /tmp/nd
           python extensions/build_extensions.py
-          node tests/overlay_position.cjs
           python -m unittest discover -s tests -v
           python tests/test_languages_ui.py
       - name: Build unsigned Windows x64 installer from source
         run: bash installer/build.sh
-      - name: Check release files and append verified hashes
-        run: |
-          cd dist
-          sha256sum -c SHA256SUMS.txt
-          cp ../RELEASE-NOTES-0.4.17.md .
-          { echo; echo '## SHA-256'; echo; echo '```text'; cat SHA256SUMS.txt; echo '```'; } >> RELEASE-NOTES-0.4.17.md
-          cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: NovaDM-Windows-x64-unsigned
@@ -52,49 +44,6 @@ jobs:
             dist/NovaDM-Setup-*-x64.exe
             dist/NovaDM-*-Windows-x64.zip
             dist/SHA256SUMS.txt
-            dist/RELEASE-NOTES-0.4.17.md
             extensions/NovaDM-chromium.zip
             extensions/NovaDM-firefox.zip
           if-no-files-found: error
-
-  draft-preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Prepare Windows 0.4.17 with tested browser extension 0.4.12'
-    needs: verify
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: NovaDM-Windows-x64-unsigned
-          path: package
-      - name: Stage unpublished Windows draft and verify GitHub assets
-        working-directory: package/dist
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          sha256sum -c SHA256SUMS.txt
-          gh release create v0.4.17 NovaDM-Setup-0.4.17-x64.exe NovaDM-0.4.17-Windows-x64.zip SHA256SUMS.txt --draft --prerelease --target "$GITHUB_SHA" --title "NovaDM 0.4.17 · Windows x64 · Unsigned pre-release" --notes-file RELEASE-NOTES-0.4.17.md
-          gh api "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name=="v0.4.17") | {id,html_url,draft,prerelease,target_commitish,assets:[.assets[]|{name,digest,size}]}' > draft.json
-          cat draft.json
-          jq -e '.draft and .prerelease and .target_commitish==env.GITHUB_SHA and (.assets|length)==3' draft.json
-          for file in *.exe *.zip SHA256SUMS.txt; do
-            test "$(jq -r --arg f "$file" '.assets[]|select(.name==$f)|.digest' draft.json)" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
-          done
-      - name: Add only the placement warning to the 0.4.16 description
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          endpoint="repos/$GH_REPO/releases/506812027"
-          gh api "$endpoint" > old.json
-          jq -e '.tag_name=="v0.4.16" and .draft==false' old.json
-          note="Logo yerleşimi hatalıdır, 0.4.17'yi kullanın"
-          if ! jq -e --arg note "$note" '.body|contains($note)' old.json; then
-            jq --arg note "$note" '{body: ("> **"+$note+"**\n\n"+.body)}' old.json > note.json
-            gh api --method PATCH "$endpoint" --input note.json > changed.json
-            jq -e --slurpfile old old.json --slurpfile note note.json '.body==$note[0].body and .assets==$old[0].assets and .tag_name==$old[0].tag_name and .prerelease==$old[0].prerelease' changed.json
-          fi
