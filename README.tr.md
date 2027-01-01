@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+**Windows 0.4.16 inceleme aşamasında.** Uzantı 0.4.10, YouTube önizlemelerinde ses ve altyazı kontrollerinin altına sürüklenebilir tek bir düğme ekler. [Sürüm notları](RELEASE-NOTES-0.4.16.md) · Aşağıdaki indirme bağlantıları hâlâ 0.4.15 içindir.
+
 ## Windows 10 / 11 · 64 bit · 0.4.15
 
 **[Windows kurulumunu indir (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**

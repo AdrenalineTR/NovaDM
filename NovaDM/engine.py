@@ -22,7 +22,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-VERSION = "0.4.15"
+VERSION = "0.4.16"
 REPO = "AdrenalineTR/NovaDM"
 UA = "NovaDM/" + VERSION
 CHUNK = 128 * 1024

@@ -60,10 +60,10 @@ class Five(unittest.TestCase):
         self.assertIn('/8.1.1/',t.call_args.args[0])
         self.assertNotIn('master-latest',(SRC/'engine.py').read_text())
     def test_unsigned(self):
-        data=b'MZunsigned'; name='NovaDM-Setup-0.4.16-x64.exe'
-        item=dict(name=name,browser_download_url=f'https://github.com/{engine.REPO}/releases/download/v0.4.16/{name}',digest='sha256:'+hashlib.sha256(data).hexdigest())
+        data=b'MZunsigned'; name='NovaDM-Setup-0.4.17-x64.exe'
+        item=dict(name=name,browser_download_url=f'https://github.com/{engine.REPO}/releases/download/v0.4.17/{name}',digest='sha256:'+hashlib.sha256(data).hexdigest())
         c=self.m.core
-        with patch.object(updater,'installed',return_value=True),patch.object(updater,'request',side_effect=[io.BytesIO(json.dumps(dict(tag_name='v0.4.16',assets=[item])).encode()),io.BytesIO(data)]):
+        with patch.object(updater,'installed',return_value=True),patch.object(updater,'request',side_effect=[io.BytesIO(json.dumps(dict(tag_name='v0.4.17',assets=[item])).encode()),io.BytesIO(data)]):
             c.lock.acquire();c.check()
         self.assertIsNone(c.ready)
         self.assertFalse((self.root/'NovaDM-update.exe').exists())

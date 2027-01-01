@@ -6,15 +6,15 @@ Target amd64-unicode
 !include "WinVer.nsh"
 !include "FileFunc.nsh"
 Name "NovaDM"
-Caption "NovaDM 0.4.15"
-OutFile "/mnt/data/NovaDM-Setup-0.4.15-x64.exe"
+Caption "NovaDM 0.4.16"
+OutFile "/mnt/data/NovaDM-Setup-0.4.16-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\NovaDM"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-VIProductVersion "0.4.15.0"
+VIProductVersion "0.4.16.0"
 VIAddVersionKey "ProductName" "NovaDM"
 VIAddVersionKey "FileDescription" "NovaDM Kurulumu"
-VIAddVersionKey "FileVersion" "0.4.15"
+VIAddVersionKey "FileVersion" "0.4.16"
 VIAddVersionKey "LegalCopyright" "NovaDM • MIT"
 Var SetupMode
 !define MUI_WELCOMEPAGE_TEXT "$SetupMode · Windows 10 / 11 x64$\r$\n$(guideintro)"
@@ -32,10 +32,10 @@ Var SetupMode
 Function .onInit
  !insertmacro MUI_LANGDLL_DISPLAY
  SetRegView 64
- StrCpy $SetupMode "NovaDM 0.4.15"
+ StrCpy $SetupMode "NovaDM 0.4.16"
  IfFileExists "$INSTDIR\NovaDM.exe" 0 fresh
  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NovaDM" "DisplayVersion"
- StrCpy $SetupMode "$(upgradeLabel)  $0 → 0.4.15"
+ StrCpy $SetupMode "$(upgradeLabel)  $0 → 0.4.16"
  fresh:
  ${GetParameters} $0
  ClearErrors
@@ -104,7 +104,7 @@ Section
  WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
  WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
  WriteRegStr HKCU "${UNKEY}" "DisplayName" "NovaDM"
- WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.15"
+ WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.16"
  WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\NovaDM.exe"
  WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Kaldir.exe"'
  nsExec::ExecToLog '"$INSTDIR\NovaDMBridge.exe" --merge-entries'

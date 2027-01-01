@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+**Windows 0.4.16 is in review.** Extension 0.4.10 adds a single draggable button below the sound and caption controls on YouTube previews. [Preview notes](RELEASE-NOTES-0.4.16.md) · Downloads below are still for 0.4.15.
+
 ## Windows 10 / 11 · 64-bit · 0.4.15
 
 **[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**

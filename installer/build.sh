@@ -48,5 +48,5 @@ sed "s,/tmp/nd,$work,g;s,/mnt/data,$PWD/dist,g" installer/setup.nsi > "$work/set
 cp installer/{languages.nsh,NovaDM.ico} "$work/"
 "$work/usr/bin/makensis" -V2 "$work/setup.nsi"
 python3 installer/verify_package.py dist "$work/runtime"
-(cd dist && sha256sum NovaDM-Setup-0.4.15-x64.exe NovaDM-0.4.15-Windows-x64.zip > SHA256SUMS.txt)
+(cd dist && sha256sum NovaDM-Setup-0.4.16-x64.exe NovaDM-0.4.16-Windows-x64.zip > SHA256SUMS.txt)
 
