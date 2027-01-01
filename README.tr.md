@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+**Windows 0.4.17 inceleme aşamasında.** Uzantı 0.4.12, YouTube simgesinin konumunu düzeltir. [Sürüm notları](RELEASE-NOTES-0.4.17.md) · Aşağıdaki indirmeler logo yerleşiminde sorun bulunan 0.4.16 sürümüne aittir.
+
 ## Windows 10 / 11 · 64 bit · 0.4.16
 
 **[Windows kurulumunu indir (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**

@@ -2,6 +2,8 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
+**Windows 0.4.17 is in review.** Extension 0.4.12 corrects the YouTube icon placement. [Preview notes](RELEASE-NOTES-0.4.17.md) · The downloads below are for 0.4.16, which has a known icon placement issue.
+
 ## Windows 10 / 11 · 64-bit · 0.4.16
 
 **[Download Windows installer (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**
