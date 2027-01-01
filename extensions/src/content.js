@@ -4,7 +4,65 @@
  if(["127.0.0.1","localhost"].includes(location.hostname))return;
  let enabled=true,blocked=[],host,root,trigger,menu,statusBox,notice,bar,repeat,open=false,
      currentJob=null,lastChoice=null,controls,lastURL=location.href,activeRequest=false,repositionPending=false,restoreGeneration=0;
+ const youtube=/(^|\.)youtube\.com$/.test(location.hostname);
+ const feed=()=>youtube&&!mediaPage(location.href);
+ let preview=null,drag=null,moved=null,skipClick=false;
+ const cardSelector="ytd-rich-item-renderer,ytd-video-renderer,ytd-grid-video-renderer,ytd-compact-video-renderer,yt-lockup-view-model,ytd-reel-item-renderer";
+ const thumbSelector="ytd-thumbnail,yt-thumbnail-view-model,a#thumbnail,.yt-lockup-view-model__content-image,ytd-video-preview,#video-preview";
+ function previewAt(target,x,y){
+  const card=target.closest(cardSelector);
+  const area=target.closest(thumbSelector)||card?.querySelector(thumbSelector)||target.closest("video");
+  if(!area)return null;
+  const r=area.getBoundingClientRect();
+  if(r.width<80||r.height<48||x<r.left||x>r.right||y<r.top||y>r.bottom)return null;
+  const link=area.closest("a[href]")||area.querySelector("a[href*='/watch'],a[href*='/shorts/'],a[href*='/live/']")||
+    card?.querySelector("a[href*='/watch'],a[href*='/shorts/'],a[href*='/live/']");
+  if(!link){
+   // YouTube can overlay a transient player on the original thumbnail.
+   const old=preview?.area.getBoundingClientRect();
+   return old&&x>=old.left&&x<=old.right&&y>=old.top&&y<=old.bottom?preview:null;
+  }
+  const u=new URL(link.href,location.href);
+  if(u.origin!==location.origin||!mediaPage(u.href))return null;
+  return {area,url:u.href,link};
+ }
+ function selectPreview(e){
+  if(!enabled||blocked.includes(location.hostname)||!feed()||open||drag||e.target===host||!e.target?.closest)return;
+  const next=previewAt(e.target,e.clientX,e.clientY);
+  if(next?.area===preview?.area&&next?.url===preview?.url)return;
+  preview=next;moved=null;schedulePlace();
+ }
+ if(youtube){
+  document.addEventListener("pointerover",selectPreview,true);
+  document.addEventListener("pointermove",selectPreview,true);
+  document.addEventListener("pointerout",e=>{
+   if(!e.relatedTarget&&!drag&&!open&&feed()){preview=moved=null;schedulePlace()}
+  },true);
+ }
+ function bindDrag(){
+  trigger.addEventListener("pointerdown",e=>{
+   skipClick=false;
+   if(!preview||e.button!==0||!e.isPrimary||open)return;
+   const r=trigger.getBoundingClientRect();
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};
+   trigger.setPointerCapture(e.pointerId);
+  });
+  trigger.addEventListener("pointermove",e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!skipClick&&Math.hypot(dx,dy)<5)return;
+   skipClick=true;
+   moved={x:drag.left+dx,y:drag.top+dy};
+   host.classList.add("moved");schedulePlace();
+  });
+  trigger.addEventListener("lostpointercapture",()=>{drag=null});
+  trigger.addEventListener("pointercancel",()=>{drag=moved=null;schedulePlace()});
+  trigger.addEventListener("pointerleave",()=>{
+   if(!drag&&moved&&!open){moved=null;schedulePlace()}
+  });
+ }
  function pick(){
+  if(feed()&&preview)return {direct:"",url:preview.url,found:true,page:location.href,isAudio:false,element:preview.area};
   const list=[...document.querySelectorAll("video,audio")].filter(m=>m.currentSrc||m.src||m.querySelector("source"));
   const visible=list.filter(m=>{const r=m.getBoundingClientRect();return r.width>80&&r.height>40&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth});
   visible.sort((a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return B.width*B.height-A.width*A.height});
@@ -22,10 +80,16 @@
  function speed(v){return v>=1048576?(v/1048576).toFixed(1)+" MB/sn":v>=1024?Math.round(v/1024)+" KB/sn":v?Math.round(v)+" B/sn":""}
  function place(p){
   if(!host)return;
-  const r=p.element?.getBoundingClientRect(),w=trigger?.offsetWidth||150,h=trigger?.offsetHeight||33;
-  const x=r?Math.max(8,Math.min(innerWidth-w-8,r.right-w-10)):Math.max(8,innerWidth-w-18);
-  const y=r?Math.max(8,Math.min(innerHeight-h-8,r.top+8)):Math.max(8,innerHeight-h-20);
+  const r=p.element?.getBoundingClientRect(),w=preview?Math.min(184,innerWidth-16):trigger?.offsetWidth||150,h=trigger?.offsetHeight||33;
+  let x=r?Math.max(8,Math.min(innerWidth-w-8,r.right-w-10)):Math.max(8,innerWidth-w-18);
+  let y=r?Math.max(8,Math.min(innerHeight-h-8,r.top+8)):Math.max(8,innerHeight-h-20);
+  if(preview&&r){
+   const offset=Math.min(104,Math.max(4,r.height-h-6));
+   x=Math.max(4,Math.min(innerWidth-w-4,moved?.x??Math.max(r.left+4,r.right-w-8)));
+   y=Math.max(4,Math.min(innerHeight-h-4,moved?.y??(r.top+offset)));
+  }
   host.style.setProperty("left",x+"px","important");host.style.setProperty("top",y+"px","important");
+  host.style.setProperty("--px",x+"px");
   const leftRoom=x+w,rightRoom=innerWidth-x;
   host.classList.toggle("left",leftRoom>rightRoom&&innerWidth>660);
   host.classList.toggle("compact",innerWidth<660||Math.max(leftRoom,rightRoom)<570);
@@ -41,9 +105,15 @@
  }
  function updateVisibility(){
    if(!host||!host.isConnected)mount();
-   const p=pick();
+   if(!feed()||location.href!==lastURL||preview&&(!preview.area.isConnected||preview.link.href!==preview.url)){
+    if(preview&&open)setOpen(false);
+    preview=drag=moved=null;
+   }
+   host.classList.toggle("preview",!!preview);
+   host.classList.toggle("moved",!!moved);
+   const p=feed()&&!preview?{found:false}:pick();
    if(location.href!==lastURL){lastURL=location.href;resetPage();restoreLatest()}
-   const show=enabled&&!blocked.includes(location.hostname)&&(p.found||!!currentJob||open);
+   const show=enabled&&!blocked.includes(location.hostname)&&(feed()?!!preview||open:p.found||!!currentJob||open);
    host.style.setProperty("display",show?"block":"none","important");
    if(show)place(p);
    else{open=false;menu.hidden=true}
@@ -54,7 +124,7 @@
  }
  function setOpen(value){
   open=value;menu.hidden=!open;trigger.setAttribute("aria-expanded",String(open));
-  if(!open)clearMenus();else if(currentJob)watcher.request();else if(!activeRequest)restoreLatest();
+  if(!open){clearMenus();moved=null;}else if(currentJob)watcher.request();else if(!activeRequest)restoreLatest();
   schedulePlace();
  }
  function clearMenus(){if(root)root.querySelectorAll(".branch[data-open]").forEach(n=>n.removeAttribute("data-open"))}
@@ -126,6 +196,14 @@
    [hidden]{display:none!important}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid #65e4bc;outline-offset:-2px}
    .tab{position:relative;display:flex;align-items:center;gap:7px;background:#172632;color:#ecf7f5;border:1px solid #57776f;border-radius:7px 7px 7px 7px;padding:5px 9px 6px;box-shadow:0 2px 12px #0006;font-size:11px;font-weight:650;white-space:nowrap;overflow:hidden;min-height:32px}
    .mark{width:24px;height:24px;display:block;flex:none}.stem{color:#8aeabe}.state{font-variant-numeric:tabular-nums;color:#a0e8cf}
+   :host(.preview) .tab{box-sizing:border-box;width:40px;height:40px;border-radius:20px;padding:0 5px;gap:7px;touch-action:none;user-select:none;transition:width .18s ease}
+   :host(.preview) .mark{width:28px;height:28px}
+   :host(.preview) .tab:is(:hover,:focus-visible,[aria-expanded=true]),:host(.moved) .tab{width:min(184px,100vw - 16px)}
+   :host(.moved) .tab{cursor:grabbing;transition:none}
+   .preview-label,:host(.preview) .tab>.brand,:host(.preview) .tab>.state{display:none}
+   :host(.preview) .preview-label{display:block;font-size:12px}
+   :host(.preview.compact) .menu{left:clamp(calc(4px - var(--px)),0px,calc(100vw - var(--px) - 232px));right:auto}
+   @media(prefers-reduced-motion:reduce){:host(.preview) .tab{transition:none}}
    .tiny-bar{position:absolute;bottom:0;left:0;height:2px;background:#65e4bc;width:0%}.tab:hover{background:#213c40}
    .menu,.submenu{position:absolute;background:#19252b;color:#e8f0f2;border:1px solid #3b5053;border-radius:8px;padding:5px;box-shadow:0 9px 22px #0008;min-width:180px;z-index:1}
    .menu{top:calc(100% + 4px);left:0;width:214px}.menu-title{font-size:10px;color:#9db0b6;font-weight:700;padding:7px 9px 5px;text-transform:uppercase;letter-spacing:.4px}
@@ -152,7 +230,7 @@
 <path d="M48 204V68Q48 48 68 48H83V187Q83 204 66 204ZM163 69Q163 48 184 48H199V162Q196 156 189 147L163 116Z" fill="url(#mint)"/>
 <path d="M48 91V70Q48 48 69 48H80Q92 48 101 60L170 148V195L78 85Q60 65 48 91Z" fill="#0b232b"/>
 <path d="M48 85V69Q48 48 69 48H81Q92 48 102 60L182 151Q195 166 195 180H222L179 224L136 180H161Q160 174 151 165L80 86Q60 62 48 85Z" fill="url(#ice)"/>
-</svg><span>Nova<span class="stem">DM</span></span><span class="state">İndir</span><i class="tiny-bar"></i></button>
+</svg><span class="preview-label" data-no-l10n></span><span class="brand">Nova<span class="stem">DM</span></span><span class="state">İndir</span><i class="tiny-bar"></i></button>
    <div class="menu" hidden><div class="menu-title">İndirme seçenekleri</div><div class="choices"></div><div class="status" hidden>
    <div class="status-line"><span class="job-state"></span><span class="job-speed"></span></div><div class="meter"><i></i></div><div class="ok" id="notice" role="status"></div>
    <div class="job-controls" hidden></div><button class="minor repeat" type="button" hidden>Tekrar indir</button><a class="minor open-app" href="novadm://open" hidden>NovaDM uygulamasını aç</a></div></div>`;
@@ -161,7 +239,13 @@
   const video=branch("Video · MP4",VIDEO.map(([q,label])=>leaf(label,{mode:"video",quality:q,audio_format:"mp3"})));
   const audio=branch("Ses",AUDIO.map(([fmt,label])=>sourceFormats.has(fmt)?leaf(label,{mode:"audio",audio_format:fmt,quality:"source"}):branch(label,BITRATES.map(([q,name])=>leaf(name,{mode:"audio",audio_format:fmt,quality:q})))));
   root.querySelector(".choices").append(video,audio);NovaLang.watch(root);
-  trigger.addEventListener("click",e=>{if(e.isTrusted)setOpen(!open)});
+  const lang=(api.i18n?.getUILanguage?.()||navigator.language).split("-")[0];
+  trigger.querySelector(".preview-label").textContent=({tr:"NovaDM ile indir",de:"Mit NovaDM laden",fr:"Télécharger via NovaDM",es:"Descargar con NovaDM",it:"Scarica con NovaDM",ru:"Скачать с NovaDM"})[lang]||"Download with NovaDM";
+  if(youtube)bindDrag();
+  trigger.addEventListener("click",e=>{
+   if(skipClick&&e.detail){skipClick=false;return}
+   if(e.isTrusted)setOpen(!open)
+  });
   repeat.addEventListener("click",e=>{if(e.isTrusted&&lastChoice&&!busy(currentJob))start(lastChoice,true)});
   root.addEventListener("keydown",e=>{if(e.key==="Escape"){setOpen(false);trigger.focus()}});
   document.documentElement.appendChild(host);
