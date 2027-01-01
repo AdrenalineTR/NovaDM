@@ -15,3 +15,10 @@ On the YouTube home feed, a single N icon appears on the preview under your poin
 **Unsigned pre-release.** Windows may show an “Unknown publisher” warning. Updates are manual. Exit NovaDM from the system tray and run the installer. If Chrome uses a custom extension folder, update it with the files from `extensions/chromium` in the ZIP first. Reload NovaDM at `chrome://extensions` and refresh the YouTube tab.
 
 [Hata bildir · Report a bug](https://github.com/AdrenalineTR/NovaDM/issues)
+
+## SHA-256
+
+```text
+97ba45595a2aa4a56c529a488a4707045021b60fe947e4d3c553a0a3ef4f2c82  NovaDM-Setup-0.4.16-x64.exe
+823f9f7b838103d468ed30494228919d192f09422bd52894dab26ae2521dca9e  NovaDM-0.4.16-Windows-x64.zip
+```
