@@ -9,7 +9,6 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event.head_commit.message != 'Publish approved Windows v0.4.16 pre-release from verified draft 506812027'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -48,29 +47,3 @@ jobs:
             extensions/NovaDM-chromium.zip
             extensions/NovaDM-firefox.zip
           if-no-files-found: error
-
-  publish-approved-016:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish approved Windows v0.4.16 pre-release from verified draft 506812027'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      REPO: repos/AdrenalineTR/NovaDM
-      SOURCE: 65558fc8cd9d792dc2b4907671b4b81ecfe6032b
-    steps:
-      - name: Verify exact draft, assets and ancestry before publishing
-        run: |
-          set -euo pipefail
-          gh api "$REPO/releases/506812027" > draft.json
-          jq -e '.draft and .prerelease and .tag_name=="v0.4.16" and .target_commitish==env.SOURCE and ([.assets[]|{id,name,digest,size}]|sort_by(.id))==([{"id":985427914,"name":"NovaDM-0.4.16-Windows-x64.zip","digest":"sha256:823f9f7b838103d468ed30494228919d192f09422bd52894dab26ae2521dca9e","size":11081709},{"id":985427913,"name":"NovaDM-Setup-0.4.16-x64.exe","digest":"sha256:97ba45595a2aa4a56c529a488a4707045021b60fe947e4d3c553a0a3ef4f2c82","size":10572142},{"id":985427912,"name":"SHA256SUMS.txt","digest":"sha256:2bf3f3775b0fedb26f3d1fe1817cdeee21103febf120b00feeb1a51af8cdc40e","size":190}]|sort_by(.id))' draft.json
-          gh api "$REPO/compare/$SOURCE...main" | jq -e '.merge_base_commit.sha==env.SOURCE'
-          gh api "$REPO/git/matching-refs/tags/v0.4.16" | jq -e 'length==0'
-          for id in 985427914 985427913 985427912; do
-            file=$(jq -r --argjson id "$id" '.assets[]|select(.id==$id)|.name' draft.json)
-            gh api -H 'Accept: application/octet-stream' "$REPO/releases/assets/$id" > "$file"
-            test "sha256:$(sha256sum "$file"|cut -d' ' -f1)" = "$(jq -r --argjson id "$id" '.assets[]|select(.id==$id)|.digest' draft.json)"
-          done
-          sha256sum -c SHA256SUMS.txt
-          gh api --method PATCH "$REPO/releases/506812027" -F draft=false -F prerelease=true -f make_latest=false -f target_commitish="$SOURCE" | jq -e '.draft==false and .prerelease and .tag_name=="v0.4.16"'
-          gh api "$REPO/git/ref/tags/v0.4.16" | jq -e '.object.sha==env.SOURCE'

@@ -2,17 +2,15 @@
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-**Windows 0.4.16 inceleme aşamasında.** Uzantı 0.4.10, YouTube önizlemelerinde ses ve altyazı kontrollerinin altına sürüklenebilir tek bir düğme ekler. [Sürüm notları](RELEASE-NOTES-0.4.16.md) · Aşağıdaki indirme bağlantıları hâlâ 0.4.15 içindir.
+## Windows 10 / 11 · 64 bit · 0.4.16
 
-## Windows 10 / 11 · 64 bit · 0.4.15
+**[Windows kurulumunu indir (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**
 
-**[Windows kurulumunu indir (.exe)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**
+**[Windows tam paketini indir (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-0.4.16-Windows-x64.zip)** · Kurulum, tarayıcı uzantıları ve yedi dilde resimli rehber
 
-**[Windows tam paketini indir (.zip)](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-0.4.15-Windows-x64.zip)** · Kurulum, tarayıcı uzantıları ve yedi dilde resimli rehber
+**[Deneme sürümü](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.16) · Kurulum dosyası dijital olarak imzalanmadı.** Windows “Bilinmeyen yayımcı” uyarısı gösterebilir. Otomatik uygulama güncellemeleri kapalıdır. Güncellemek için sistem tepsisindeki NovaDM simgesine sağ tıkla, **Çıkış**’ı seç ve yeni kurulumu elle çalıştır. Uzantıyı **0.4.10** sürümüne güncellemek için `chrome://extensions` üzerinden NovaDM’yi yeniden yükle ve YouTube’u yenile. Özel bir klasör kullanıyorsan önce yeni `extensions/chromium` dosyalarını o klasöre kopyala.
 
-**[Deneme sürümü](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.15) · Kurulum dosyası dijital olarak imzalanmadı.** Windows “Bilinmeyen yayımcı” uyarısı gösterebilir. Otomatik uygulama güncellemeleri kapalıdır. Güncellemek için sistem tepsisindeki NovaDM simgesine sağ tıkla, **Çıkış**’ı seç ve yeni kurulumu elle çalıştır. 0.4.9 uzantısını kullanmaya devam edebilirsin.
-
-[24 saniyelik tanıtımı izle](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Sürümün kaynak kodu](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.15) · [Hata veya öneri bildir](https://github.com/AdrenalineTR/NovaDM/issues)
+[24 saniyelik tanıtımı izle](https://raw.githubusercontent.com/AdrenalineTR/NovaDM/main/docs/preview/demo.mp4) · [Sürümün kaynak kodu](https://github.com/AdrenalineTR/NovaDM/tree/v0.4.16) · [Hata veya öneri bildir](https://github.com/AdrenalineTR/NovaDM/issues)
 
 <details>
 <summary>EXE veya ZIP dosyasının SHA-256 değerini doğrula</summary>
@@ -20,20 +18,20 @@
 İndirme klasöründe PowerShell aç ve indirdiğin dosyaya ait komutu çalıştır.
 
 ```powershell
-Get-FileHash .\NovaDM-Setup-0.4.15-x64.exe -Algorithm SHA256
-Get-FileHash .\NovaDM-0.4.15-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\NovaDM-Setup-0.4.16-x64.exe -Algorithm SHA256
+Get-FileHash .\NovaDM-0.4.16-Windows-x64.zip -Algorithm SHA256
 ```
 
-**EXE** için beklenen değer `3a533982ca4f365dbb79a1fa853c9f798b4c06252fd1cb9bd1cd30cd79567e4e`
+**EXE** için beklenen değer `97ba45595a2aa4a56c529a488a4707045021b60fe947e4d3c553a0a3ef4f2c82`
 
-**ZIP** için beklenen değer `e960d406b16c8ce6dd108693022aedde4d353e79316cddec180e40c205257cb3`
+**ZIP** için beklenen değer `823f9f7b838103d468ed30494228919d192f09422bd52894dab26ae2521dca9e`
 
 Değerler eşleşmezse kurulumu çalıştırma. Özet dosya bütünlüğünü kontrol eder. Yayımcının kimliğini doğrulamaz.
 
-[EXE ve ZIP özetleri](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/SHA256SUMS.txt)
+[EXE ve ZIP özetleri](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/SHA256SUMS.txt)
 </details>
 
-**0.4.15’teki düzeltme** · İndirme hatalarında artık son `ERROR:` satırı önce görünür. `NDM_PROGRESS` satırları yüzdeyi günceller ve hata mesajına karışmaz. [Önceki sürüm 0.4.14](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.14)
+**0.4.16 ile gelen değişiklik** · YouTube ana sayfasında yalnızca imlecin altındaki önizlemede N simgesi görünür. Ses ve altyazı düğmeleri için yer açar. Üzerine gelince sağa genişler. Sürükleyerek geçici olarak taşıyabilirsin. [Önceki sürüm 0.4.15](https://github.com/AdrenalineTR/NovaDM/releases/tag/v0.4.15)
 
 ## NovaDM Mobile · Android 0.2.1 ön sürüm
 
@@ -66,7 +64,7 @@ Android 10 ve üzeri ARM64 telefonlar için. Yeni imza nedeniyle 0.2.0’ın yan
 
 ![Yerel WebM dosyasını MP4’e dönüştürme ve çözünürlük seçimi](docs/preview/tr-convert.png)
 
-## Resimli kurulum · 0.4.15
+## Resimli kurulum · 0.4.16
 
 İlk açılışta internet gerekir. Python pakete dahildir.
 
@@ -75,7 +73,7 @@ Uygulama ilk açılışta kurulumda seçilen dili, uzantı tarayıcı dilini kul
 
 ### 1. Kurulumu başlat
 
-**[NovaDM-Setup-0.4.15-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.15/NovaDM-Setup-0.4.15-x64.exe)**
+**[NovaDM-Setup-0.4.16-x64.exe](https://github.com/AdrenalineTR/NovaDM/releases/download/v0.4.16/NovaDM-Setup-0.4.16-x64.exe)**
 
 Açık NovaDM’yi güç düğmesiyle kapat. ZIP indirdiysen önce arşivi çıkar. Ardından EXE’yi çalıştır. Kurulumdan sonra USB’yi çıkarabilirsin.
 
